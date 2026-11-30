@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="tr" data-tema="auto">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demo Emlak – Gayrimenkul Danışmanlığı</title>
+<meta name="description" content="Satılık ve kiralık daire, villa, arsa ve işyeri ilanları. Demo önizleme.">
+<meta name="color-scheme" content="light dark">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=IBM+Plex+Sans:wght@400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#ilanlar">İçeriğe geç</a>
+<div class="demo-seridi">DEMO ÖNİZLEME · Tüm ilan ve bilgiler örnektir</div>
+
+<header class="ust">
+  <a class="marka" href="#" aria-label="Ana sayfa"><span class="marka-isaret" aria-hidden="true">▚</span><span id="ofisAd">Demo Emlak</span></a>
+  <nav aria-label="Ana menü">
+    <a href="#ilanlar">İlanlar</a><a href="#hizmetler">Hizmetler</a><a href="#iletisim">İletişim</a>
+  </nav>
+  <button class="tema" id="temaBtn" type="button" aria-label="Tema: otomatik"><span id="temaEtiket">Otomatik</span></button>
+</header>
+
+<main>
+<section class="hero">
+  <div class="hero-metin">
+    <p class="etiket" id="heroEtiket">Gayrimenkul danışmanlığı</p>
+    <h1>Doğru <em>parseli</em>, doğru anahtarla buluşturuyoruz.</h1>
+    <p class="lead" id="heroAlt">Mahalleyi, tapuyu ve piyasayı yakından bilen ekibimizle satın alma, satış ve kiralamada yanınızdayız.</p>
+    <div class="hero-eylem">
+      <a class="btn" href="#ilanlar">İlanları gör</a>
+      <a class="btn ikincil" id="araBtn" href="tel:">Hemen ara</a>
+    </div>
+  </div>
+  <figure class="pafta">
+    <svg id="harita" viewBox="0 0 600 420" role="group" aria-label="Öne çıkan ilanların parsel haritası"></svg>
+    <figcaption class="antet">
+      <span>PAFTA NO <b id="paftaNo">24-B</b></span><span>ÖLÇEK <b>1/500</b></span><span id="paftaSehir">İSTANBUL</span>
+    </figcaption>
+    <div class="secili" id="secili" aria-live="polite"></div>
+  </figure>
+</section>
+
+<section id="ilanlar" class="bolum">
+  <div class="bolum-bas">
+    <h2>Güncel ilanlar</h2>
+    <p id="sayi" aria-live="polite"></p>
+  </div>
+  <form class="filtre" id="filtre" role="search" aria-label="İlan filtreleri">
+    <div class="segment" role="group" aria-label="İlan tipi">
+      <button type="button" data-tip="hepsi" aria-pressed="true">Tümü</button>
+      <button type="button" data-tip="satilik" aria-pressed="false">Satılık</button>
+      <button type="button" data-tip="kiralik" aria-pressed="false">Kiralık</button>
+    </div>
+    <label>Tür
+      <select id="tur"><option value="">Hepsi</option></select>
+    </label>
+    <label>Sırala
+      <select id="sira">
+        <option value="yeni">Önerilen</option>
+        <option value="ucuz">Fiyat: artan</option>
+        <option value="pahali">Fiyat: azalan</option>
+        <option value="m2">Büyüklük</option>
+      </select>
+    </label>
+    <label class="ara">Ara
+      <input id="q" type="search" placeholder="Mahalle veya başlık">
+    </label>
+  </form>
+  <ol class="liste" id="liste"></ol>
+</section>
+
+<section id="hizmetler" class="bolum">
+  <div class="bolum-bas"><h2>Nasıl çalışıyoruz</h2></div>
+  <ol class="adimlar">
+    <li><span>01</span><div><h3>Değerleme</h3><p>Bölgedeki güncel emsallere bakarak mülkünüz için gerçekçi bir fiyat aralığı belirleriz.</p></div></li>
+    <li><span>02</span><div><h3>Tanıtım</h3><p>Profesyonel fotoğraf, doğru ilan metni ve hedef alıcıya ulaşan yayın planı.</p></div></li>
+    <li><span>03</span><div><h3>Görüşme ve pazarlık</h3><p>Uygun adaylarla randevu, pazarlık süreci ve belgelerin kontrolü bizde.</p></div></li>
+    <li><span>04</span><div><h3>Tapu ve teslim</h3><p>Tapu randevusundan anahtar teslimine kadar sürecin her adımında yanınızdayız.</p></div></li>
+  </ol>
+</section>
+
+<section id="iletisim" class="bolum iletisim">
+  <div>
+    <h2>Bize yazın</h2>
+    <p class="lead">Formu doldurun, mesajınız WhatsApp üzerinden bize ulaşsın.</p>
+    <dl class="bilgi">
+      <div><dt>Telefon</dt><dd id="bTel"></dd></div>
+      <div><dt>Adres</dt><dd id="bAdres"></dd></div>
+      <div><dt>Çalışma saatleri</dt><dd id="bSaat"></dd></div>
+    </dl>
+  </div>
+  <form id="iletisimForm" class="form">
+    <label>Adınız<input name="ad" required autocomplete="name"></label>
+    <label>Telefon<input name="tel" type="tel" autocomplete="tel"></label>
+    <label>Mesajınız<textarea name="mesaj" rows="4" required></textarea></label>
+    <button class="btn" type="submit">WhatsApp’ta gönder</button>
+  </form>
+</section>
+</main>
+
+<footer class="alt"><span id="altAd">Demo Emlak</span><span>© <span id="yil"></span> · Bu sayfa bir demo önizlemedir.</span></footer>
+
+<dialog id="detay" aria-labelledby="dBaslik">
+  <form method="dialog"><button class="kapat" aria-label="Kapat">✕</button></form>
+  <div id="detayIc"></div>
+</dialog>
+
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
