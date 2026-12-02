@@ -27,6 +27,11 @@ window.SITE_CONFIG = {
     accent: "#b58a5a",
     muted: "#777a70"
   },
+  form: {
+    // Her müşteri kendi Web3Forms hesabından aldığı Access Key'i buraya eklemelidir.
+    // Access Key herkese açık form anahtarıdır; gizli API şifresi değildir.
+    web3formsAccessKey: "7cb7be5d-e741-45ca-917a-0f67a70d7f1f"
+  },
   contact: {
     phone: "",
     whatsapp: "",
