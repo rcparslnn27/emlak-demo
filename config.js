@@ -20,12 +20,12 @@ window.SITE_CONFIG = {
     aboutText: "Gayrimenkul kararlarının yalnızca metrekarelerden ibaret olmadığını biliyoruz. İhtiyacınızı dinliyor, seçenekleri özenle değerlendiriyor ve doğru karara giden yolda yanınızda oluyoruz."
   },
   theme: {
-    ink: "#18231f",
-    inkSoft: "#26352f",
-    paper: "#f4f1e9",
-    paperLight: "#fbfaf6",
-    accent: "#b58a5a",
-    muted: "#777a70"
+    ink: "#121b16",
+    inkSoft: "#1d2a23",
+    paper: "#eeeae0",
+    paperLight: "#f7f5ee",
+    accent: "#a97848",
+    muted: "#65685f"
   },
   form: {
     // Her müşteri kendi Web3Forms hesabından aldığı Access Key'i buraya eklemelidir.
