@@ -195,7 +195,7 @@
 
       <section class="about-section section-pad" id="hakkimizda">
         <div class="section-index reveal"><span>02</span><i></i><span>YAKLAŞIMIMIZ</span></div>
-        <div class="about-grid"><div class="about-title reveal"><p class="eyebrow">MİRA'YI TANIYIN</p><h2>${brand.aboutTitle || "Doğru evi değil, <em>doğru hissi</em> bulun."}</h2></div><div class="about-body reveal"><p>${e(brand.aboutText || "")}</p><p>Her adımda açık iletişim, özenli sunum ve ihtiyaçlarınıza göre şekillenen bir danışmanlık anlayışı.</p><a class="underlined-link" href="#iletisim">Bizi daha yakından tanıyın <span>↗</span></a></div></div>
+        <div class="about-grid"><div class="about-title reveal"><p class="eyebrow">BİZİ TANIYIN</p><h2>${brand.aboutTitle || "Doğru evi değil, <em>doğru hissi</em> bulun."}</h2></div><div class="about-body reveal"><p>${e(brand.aboutText || "")}</p><p>Her adımda açık iletişim, özenli sunum ve ihtiyaçlarınıza göre şekillenen bir danışmanlık anlayışı.</p><a class="underlined-link" href="#iletisim">Bizi daha yakından tanıyın <span>↗</span></a></div></div>
         <div class="values-row"><div class="value-item reveal"><span>01</span><h3>Özen</h3><p>İhtiyacınızı anlamak için önce dinleriz.</p></div><div class="value-item reveal"><span>02</span><h3>Şeffaflık</h3><p>Bilgiyi açık, süreci anlaşılır paylaşırız.</p></div><div class="value-item reveal"><span>03</span><h3>Rehberlik</h3><p>Kararınızın her aşamasında yanınızdayız.</p></div></div>
       </section>
 
