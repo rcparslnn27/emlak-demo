@@ -320,3 +320,15 @@ button { color: inherit; }
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
   .reveal { opacity: 1; transform: none; }
 }
+
+
+/* Privacy dialog */
+.privacy-trigger { padding: 0; border: 0; border-bottom: 1px solid currentColor; background: transparent; color: var(--ink); cursor: pointer; font-size: inherit; }
+.privacy-dialog { width: min(560px, calc(100% - 32px)); max-height: min(80vh, 700px); margin: auto; padding: clamp(25px,5vw,44px); border: 1px solid var(--line); background: var(--paper-light); color: var(--ink); box-shadow: 0 25px 90px rgba(0,0,0,.28); }
+.privacy-dialog::backdrop { background: rgba(12,20,16,.68); backdrop-filter: blur(5px); }
+.privacy-dialog h2 { margin: 0 0 18px; font: 500 clamp(30px,5vw,42px)/1.1 var(--serif); }
+.privacy-dialog p:not(.eyebrow) { color: var(--muted); font-size: 12px; line-height: 1.9; }
+.privacy-dialog form:first-child { display: flex; justify-content: end; }
+.privacy-close { width: 34px; height: 34px; border: 1px solid var(--line); background: transparent; color: var(--ink); cursor: pointer; font-size: 22px; }
+.privacy-dialog form:last-child { margin-top: 25px; }
+.privacy-dialog .button { min-width: 130px; }
