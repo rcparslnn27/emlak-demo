@@ -11,6 +11,7 @@
   const listings = Array.isArray(C.listings) ? C.listings : [];
   const brand = C.brand || {};
   const contact = C.contact || {};
+  const formConfig = C.form || {};
   const app = $("#app");
   let galleryIndex = 0;
   let revealObserver;
@@ -91,8 +92,8 @@
       <dialog class="privacy-dialog" id="privacy-dialog" aria-labelledby="privacy-title">
         <form method="dialog"><button class="privacy-close" aria-label="Kapat">×</button></form>
         <p class="eyebrow">GİZLİLİK BİLGİLENDİRMESİ</p><h2 id="privacy-title">Kişisel verileriniz hakkında</h2>
-        <p>Bu alan demo metnidir. Canlıya geçmeden önce işletmenin veri sorumlusu unvanı ve iletişim bilgileri, işleme amaçları, hukuki sebepler, aktarım yapılan taraflar, saklama süresi ve ilgili kişi hakları gerçek işletmeye göre tamamlanmalı ve hukuki kontrolden geçirilmelidir.</p>
-        <p>Bu demo formu bilgileri bir sunucuya kaydetmez; yapılandırılmış e-posta veya WhatsApp uygulamasında kullanıcının göndermeyi onaylayacağı bir taslak açar.</p>
+        <p>Bu demo formu aracılığıyla paylaştığınız ad, telefon, e-posta ve mesaj bilgileri, iletişim talebinizi iletmek amacıyla Web3Forms hizmetine gönderilir ve bu demo anahtarına bağlı alıcı e-posta adresine iletilir.</p>
+        <p>Bu alan demo bilgilendirmesidir. Gerçek müşteriye geçmeden önce veri sorumlusunun kimliği ve iletişim bilgileri, işleme amaçları ve hukuki sebepleri, aktarım yapılan taraflar, saklama süresi ve ilgili kişi hakları işletmeye göre tamamlanmalı ve hukuki kontrolden geçirilmelidir.</p>
         <form method="dialog"><button class="button button-dark">Anladım</button></form>
       </dialog>
     `;
@@ -238,13 +239,14 @@
           </div>
           <div class="contact-form-wrap reveal"><div class="form-heading"><span>MESAJINIZI İLETİN</span><p>Size geri dönüş yapabilmemiz için bilgilerinizi bırakın.</p></div>
             <form class="contact-form" id="contact-form">
+              <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" style="display:none">
               <label>Adınız soyadınız<input name="name" autocomplete="name" required maxlength="90" placeholder="Adınız soyadınız"></label>
               <div class="form-two"><label>Telefon<input name="phone" autocomplete="tel" required maxlength="30" placeholder="05xx xxx xx xx"></label><label>E-posta <span>(isteğe bağlı)</span><input name="email" type="email" autocomplete="email" maxlength="120" placeholder="ornek@mail.com"></label></div>
               <label>İlgilendiğiniz konu<select name="subject"><option>Gayrimenkul hakkında bilgi</option><option>Satış danışmanlığı</option><option>Kiralama danışmanlığı</option><option>Yatırım danışmanlığı</option><option>Diğer</option></select></label>
               <label>Mesajınız<textarea name="message" rows="4" maxlength="1200" placeholder="Size nasıl yardımcı olabiliriz?"></textarea></label>
-              <label class="privacy-check"><input type="checkbox" name="privacy" required><span>İletişim talebim kapsamında bilgilerimin kullanılmasına ilişkin <button type="button" class="privacy-trigger" id="privacy-open">bilgilendirmeyi</button> okudum.</span></label>
+              <label class="privacy-check"><input type="checkbox" name="privacy" required><span>İletişim talebim için bilgilerimin işlenmesine ve Web3Forms hizmeti üzerinden iletilmesine ilişkin <button type="button" class="privacy-trigger" id="privacy-open">bilgilendirmeyi</button> okudum.</span></label>
               <button class="button button-dark" type="submit">İletişim talebi oluştur <span>↗</span></button>
-              <p class="form-note" id="form-note" role="status" aria-live="polite">Demo form: Gönderim, yapılandırılan e-posta veya WhatsApp uygulamasında açılır. Sunucuya kayıt yapılmaz.</p>
+              <p class="form-note" id="form-note" role="status" aria-live="polite">Demo formu Web3Forms üzerinden gönderir. Mesajlar bu demo anahtarına bağlı e-posta adresine iletilir.</p>
             </form>
           </div>
         </div>
@@ -257,30 +259,54 @@
     const privacyOpen = $("#privacy-open");
     const privacyDialog = $("#privacy-dialog");
     privacyOpen?.addEventListener("click", () => privacyDialog?.showModal());
+
     const form = $("#contact-form");
     if (!form) return;
-    form.addEventListener("submit", event => {
+
+    form.addEventListener("submit", async event => {
       event.preventDefault();
+
       const data = Object.fromEntries(new FormData(form).entries());
       if (!data.privacy) return;
-      const body = [
-        "Ad Soyad: " + data.name,
-        "Telefon: " + data.phone,
-        "E-posta: " + (data.email || "Belirtilmedi"),
-        "Konu: " + data.subject,
-        "Mesaj: " + (data.message || "Belirtilmedi")
-      ].join("\n");
+
       const note = $("#form-note");
-      if (contact.email) {
-        const subject = encodeURIComponent("Web sitesi iletişim talebi - " + data.name);
-        window.location.href = "mailto:" + contact.email + "?subject=" + subject + "&body=" + encodeURIComponent(body);
-        note.textContent = "E-posta uygulamanızda mesaj taslağı açılıyor. Gönderimi e-posta uygulamanızdan tamamlayın.";
-      } else if (hasWhatsapp) {
-        const link = whatsappHref("Merhaba, web siteniz üzerinden iletişim talebi oluşturuyorum.\n\n" + body);
-        window.open(link, "_blank", "noopener,noreferrer");
-        note.textContent = "WhatsApp sohbeti açıldı. Mesajı göndermek için WhatsApp üzerinden onaylayın.";
-      } else {
-        note.textContent = "İletişim kanalı henüz yapılandırılmamış. Lütfen işletme telefonunu ve e-posta adresini config.js dosyasına ekleyin.";
+      const submitButton = form.querySelector('button[type="submit"]');
+      const accessKey = String(formConfig.web3formsAccessKey || "").trim();
+
+      if (!accessKey) {
+        note.textContent = "İletişim formu henüz yapılandırılmamış. config.js dosyasına Web3Forms Access Key ekleyin.";
+        return;
+      }
+
+      const payload = new FormData(form);
+      payload.delete("privacy");
+      payload.set("access_key", accessKey);
+      payload.set("subject", "Web sitesi iletişim talebi - " + (brand.name || "Gayrimenkul"));
+      payload.set("from_name", brand.name || "Web sitesi iletişim formu");
+      if (!String(data.email || "").trim()) payload.delete("email");
+
+      if (submitButton) submitButton.disabled = true;
+      note.textContent = "Mesajınız güvenli bağlantı üzerinden gönderiliyor...";
+
+      try {
+        const response = await fetch("https://api.web3forms.com/submit", {
+          method: "POST",
+          headers: { Accept: "application/json" },
+          body: payload
+        });
+        const result = await response.json().catch(() => ({}));
+
+        if (!response.ok || result.success !== true) {
+          throw new Error(result.message || "Mesaj gönderilemedi. Lütfen daha sonra tekrar deneyin.");
+        }
+
+        note.textContent = "Mesajınız başarıyla gönderildi. İlginiz için teşekkür ederiz.";
+        form.reset();
+      } catch (error) {
+        console.error("Web3Forms submission failed:", error);
+        note.textContent = error.message || "Bir bağlantı hatası oluştu. Lütfen tekrar deneyin.";
+      } finally {
+        if (submitButton) submitButton.disabled = false;
       }
     });
   }
