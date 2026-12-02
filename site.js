@@ -12,7 +12,6 @@
   const brand = C.brand || {};
   const contact = C.contact || {};
   const app = $("#app");
-  let activeFilter = { deal: "all", type: "all", query: "" };
   let galleryIndex = 0;
   let revealObserver;
 
@@ -67,6 +66,10 @@
   }
 
   function footer() {
+    const socials = [
+      contact.instagram ? `<a href="${e(U.safeUrl(contact.instagram))}" target="_blank" rel="noopener noreferrer">Instagram ↗</a>` : "",
+      contact.facebook ? `<a href="${e(U.safeUrl(contact.facebook))}" target="_blank" rel="noopener noreferrer">Facebook ↗</a>` : ""
+    ].filter(Boolean).join("");
     return `
       <footer class="site-footer">
         <div class="footer-main">
@@ -85,6 +88,13 @@
       ${footer()}
       ${hasWhatsapp ? `<a class="whatsapp-float" href="${e(whatsappHref())}" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp üzerinden iletişime geç"> <span class="wa-icon">✳</span><span>WhatsApp</span></a>` : ""}
       ${C.demo ? '<div class="demo-ribbon">DEMO TASARIMI · ÖRNEK İÇERİK</div>' : ""}
+      <dialog class="privacy-dialog" id="privacy-dialog" aria-labelledby="privacy-title">
+        <form method="dialog"><button class="privacy-close" aria-label="Kapat">×</button></form>
+        <p class="eyebrow">GİZLİLİK BİLGİLENDİRMESİ</p><h2 id="privacy-title">Kişisel verileriniz hakkında</h2>
+        <p>Bu alan demo metnidir. Canlıya geçmeden önce işletmenin veri sorumlusu unvanı ve iletişim bilgileri, işleme amaçları, hukuki sebepler, aktarım yapılan taraflar, saklama süresi ve ilgili kişi hakları gerçek işletmeye göre tamamlanmalı ve hukuki kontrolden geçirilmelidir.</p>
+        <p>Bu demo formu bilgileri bir sunucuya kaydetmez; yapılandırılmış e-posta veya WhatsApp uygulamasında kullanıcının göndermeyi onaylayacağı bir taslak açar.</p>
+        <form method="dialog"><button class="button button-dark">Anladım</button></form>
+      </dialog>
     `;
     const toggle = $(".menu-toggle");
     const nav = $(".primary-nav");
@@ -232,7 +242,7 @@
               <div class="form-two"><label>Telefon<input name="phone" autocomplete="tel" required maxlength="30" placeholder="05xx xxx xx xx"></label><label>E-posta <span>(isteğe bağlı)</span><input name="email" type="email" autocomplete="email" maxlength="120" placeholder="ornek@mail.com"></label></div>
               <label>İlgilendiğiniz konu<select name="subject"><option>Gayrimenkul hakkında bilgi</option><option>Satış danışmanlığı</option><option>Kiralama danışmanlığı</option><option>Yatırım danışmanlığı</option><option>Diğer</option></select></label>
               <label>Mesajınız<textarea name="message" rows="4" maxlength="1200" placeholder="Size nasıl yardımcı olabiliriz?"></textarea></label>
-              <label class="privacy-check"><input type="checkbox" name="privacy" required><span>İletişim talebim kapsamında bilgilerimin kullanılmasına ilişkin <a href="#gizlilik">bilgilendirmeyi</a> okudum.</span></label>
+              <label class="privacy-check"><input type="checkbox" name="privacy" required><span>İletişim talebim kapsamında bilgilerimin kullanılmasına ilişkin <button type="button" class="privacy-trigger" id="privacy-open">bilgilendirmeyi</button> okudum.</span></label>
               <button class="button button-dark" type="submit">İletişim talebi oluştur <span>↗</span></button>
               <p class="form-note" id="form-note" role="status" aria-live="polite">Demo form: Gönderim, yapılandırılan e-posta veya WhatsApp uygulamasında açılır. Sunucuya kayıt yapılmaz.</p>
             </form>
@@ -244,6 +254,9 @@
   }
 
   function bindContactForm() {
+    const privacyOpen = $("#privacy-open");
+    const privacyDialog = $("#privacy-dialog");
+    privacyOpen?.addEventListener("click", () => privacyDialog?.showModal());
     const form = $("#contact-form");
     if (!form) return;
     form.addEventListener("submit", event => {
@@ -368,7 +381,7 @@
       main.dataset.current = "home";
       home();
     }
-    window.scrollTo({ top: 0, behavior: "instant" });
+    window.scrollTo(0, 0);
   }
 
   setTheme();
