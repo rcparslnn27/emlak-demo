@@ -325,7 +325,7 @@
       return;
     }
     document.title = item.title + " | " + (brand.name || "Gayrimenkul");
-    const gallery = Array.isArray(item.gallery) && item.gallery.length ? item.gallery : [item.cover].filter(Boolean);
+    const gallery = Array.isArray(item.gallery) && item.gallery.length ? item.gallery : [item.cover || ""];
     galleryIndex = 0;
     const specs = [
       ["İşlem", item.deal === "rent" ? "Kiralık" : "Satılık"],
