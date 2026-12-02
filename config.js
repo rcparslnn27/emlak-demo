@@ -1,184 +1,77 @@
-/*
- * WEBÇİZİM — EMLAK SİTESİ MÜŞTERİ AYARLARI
- * Her yeni müşteri için öncelikle bu dosyayı düzenleyin.
- * İlanları eklemek/değiştirmek için listings dizisini kullanın.
- * Bu dosyada yalnızca herkese açık site bilgileri bulunmalıdır.
- */
+/* WEBÇİZİM — müşteri bazlı kurumsal emlak sitesi ayarları */
 window.SITE_CONFIG = {
   demo: true,
   brand: {
     name: "MİRA GAYRİMENKUL",
     shortName: "MİRA",
-    descriptor: "SEÇKİN GAYRİMENKUL DANIŞMANLIĞI",
-    tagline: "İyi yaşam, doğru adresle başlar.",
+    descriptor: "ESENLER · GAYRİMENKUL DANIŞMANLIĞI",
     logoText: "M",
-    heroKicker: "İSTANBUL · SEÇKİN PORTFÖY",
-    heroTitle: "İyi yaşam, doğru <em>adresle</em> başlar.",
-    heroText: "Her mülkün bir hikâyesi, her kararın bir değeri var. Size yalnızca bir adres değil, yeni bir yaşamın kapısını aralıyoruz.",
-    heroImage: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=2400&q=90",
-    aboutTitle: "Bir mülkten fazlası. <em>Yeni bir başlangıç.</em>",
-    aboutText: "Gayrimenkul kararlarının yalnızca metrekarelerden ibaret olmadığını biliyoruz. İhtiyacınızı dinliyor, seçenekleri özenle değerlendiriyor ve doğru karara giden yolda yanınızda oluyoruz."
+    heroKicker: "İSTANBUL · ESENLER",
+    heroTitle: "Doğru karar, <em>doğru bölgeyi</em> tanımakla başlar.",
+    heroText: "Esenler ve çevresinde konut, ticari gayrimenkul ve yatırım süreçlerine yerel bilgiyle yaklaşan danışmanlık.",
+    heroImage: "https://images.unsplash.com/photo-1518005020951-eccb494ad742?auto=format&fit=crop&w=2200&q=88",
+    aboutTitle: "Bölgeyi tanır, <em>ihtiyacınızı dinleriz.</em>",
+    aboutText: "Gayrimenkul kararlarının yalnızca bir adres seçmekten ibaret olmadığını biliyoruz. Mahallelerin yapısını, ulaşım bağlantılarını, ticari hareketliliğini ve dönüşüm dinamiklerini birlikte değerlendirerek size anlaşılır bir yol haritası sunuyoruz."
   },
   theme: {
-    ink: "#121b16",
-    inkSoft: "#1d2a23",
-    paper: "#eeeae0",
-    paperLight: "#f7f5ee",
-    accent: "#a97848",
-    muted: "#65685f"
+    ink: "#18231f",
+    inkSoft: "#26352f",
+    paper: "#f4f1e9",
+    paperLight: "#fbfaf6",
+    accent: "#b58a5a",
+    muted: "#777a70"
   },
   form: {
-    // Her müşteri kendi Web3Forms hesabından aldığı Access Key'i buraya eklemelidir.
-    // Access Key herkese açık form anahtarıdır; gizli API şifresi değildir.
-    web3formsAccessKey: "7cb7be5d-e741-45ca-917a-0f67a70d7f1f"
+    /* Müşteri tesliminde ilgili işletmenin Web3Forms Access Key değeri girilir. */
+    web3formsAccessKey: ""
   },
   contact: {
-    phone: "",
-    whatsapp: "",
-    email: "",
-    address: "Nişantaşı, Şişli / İstanbul",
-    mapQuery: "Nişantaşı, Şişli, İstanbul",
+    /* Aşağıdaki iletişim bilgileri yalnızca demo örneğidir. */
+    phone: "+90 212 000 00 00",
+    whatsapp: "902120000000",
+    email: "merhaba@mira-gayrimenkul.example",
+    address: "Esenler Merkez, Esenler / İstanbul (örnek adres)",
+    mapQuery: "Esenler Merkez, Esenler, İstanbul",
     hours: "Pazartesi – Cumartesi · 09.00 – 18.00",
     instagram: "",
     facebook: ""
   },
   areas: [
-    { name: "Nişantaşı", note: "Şehirli ve zamansız", image: "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1000&q=85" },
-    { name: "Boğaz Hattı", note: "Manzara ve ayrıcalık", image: "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1000&q=85" },
-    { name: "Ege Kıyıları", note: "Sakin ve doğal yaşam", image: "https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=1000&q=85" }
-  ],
-  listings: [
     {
-      id: "urla-villa",
-      code: "MR-001",
-      title: "Zeytin ağaçları arasında çağdaş villa",
-      deal: "sale",
-      type: "Villa",
-      city: "İzmir",
-      district: "Urla",
-      neighborhood: "Demircili",
-      price: 24500000,
-      area: 280,
-      rooms: "5+1",
-      baths: 3,
-      floor: "Müstakil",
-      featured: true,
-      cover: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1400&q=85",
-      gallery: [
-        "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1800&q=88",
-        "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1800&q=88",
-        "https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=1800&q=88"
-      ],
-      description: "Bu alan örnek portföy içeriğidir. Gerçek mülk bilgileri, görseller ve açıklama müşteri tesliminde güncellenmelidir."
+      number: "01",
+      name: "Esenler Merkez & Nine Hatun",
+      note: "Merkezi yaşam · Konut · Cadde ticareti",
+      description: "Merkezî konumu, hareketli cadde dokusu ve farklı konut tipleriyle öne çıkan bölgede; daire, aile konutu ve cadde üzeri ticari alan ihtiyaçlarını birlikte değerlendiriyoruz.",
+      expertise: "Mahalle ölçeğinde konum, ulaşım bağlantıları, bina özellikleri ve günlük ticari hareketlilik odağında danışmanlık.",
+      image: "https://images.unsplash.com/photo-1449824913935-59a10b8d2000?auto=format&fit=crop&w=1400&q=85"
     },
     {
-      id: "nisantasi-residence",
-      code: "MR-002",
-      title: "Şehrin merkezinde dingin bir rezidans",
-      deal: "sale",
-      type: "Daire",
-      city: "İstanbul",
-      district: "Şişli",
-      neighborhood: "Nişantaşı",
-      price: 18900000,
-      area: 165,
-      rooms: "3+1",
-      baths: 2,
-      floor: "7 / 12",
-      featured: true,
-      cover: "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1400&q=85",
-      gallery: [
-        "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1800&q=88",
-        "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1800&q=88"
-      ],
-      description: "Bu alan örnek portföy içeriğidir. Gerçek mülk bilgileri, görseller ve açıklama müşteri tesliminde güncellenmelidir."
+      number: "02",
+      name: "Birlik & Kemer Mahallesi",
+      note: "Aile konutu · Apartman · Kiralama",
+      description: "Yerleşik mahalle dokusu ve farklı büyüklükteki konut seçenekleriyle; ailelerin satın alma ve kiralama kararlarına yönelik bölgesel bilgi sunuyoruz.",
+      expertise: "Bina yaşı, çevre olanakları, ulaşım ve konut ihtiyacını birlikte ele alan karşılaştırmalı değerlendirme.",
+      image: "https://images.unsplash.com/photo-1480714378408-67cf0d13bc1b?auto=format&fit=crop&w=1400&q=85"
     },
     {
-      id: "bodrum-house",
-      code: "MR-003",
-      title: "Ege ışığını içine alan yalın yaşam",
-      deal: "sale",
-      type: "Villa",
-      city: "Muğla",
-      district: "Bodrum",
-      neighborhood: "Gümüşlük",
-      price: 32750000,
-      area: 340,
-      rooms: "5+2",
-      baths: 4,
-      floor: "Müstakil",
-      featured: true,
-      cover: "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=1400&q=85",
-      gallery: [
-        "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=1800&q=88",
-        "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1800&q=88"
-      ],
-      description: "Bu alan örnek portföy içeriğidir. Gerçek mülk bilgileri, görseller ve açıklama müşteri tesliminde güncellenmelidir."
-    },
-    {
-      id: "kadikoy-apartment",
-      code: "MR-004",
-      title: "Işık alan ferah şehir dairesi",
-      deal: "rent",
-      type: "Daire",
-      city: "İstanbul",
-      district: "Kadıköy",
-      neighborhood: "Caddebostan",
-      price: 68000,
-      area: 145,
-      rooms: "3+1",
-      baths: 2,
-      floor: "4 / 8",
-      featured: false,
-      cover: "https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?auto=format&fit=crop&w=1400&q=85",
-      gallery: [
-        "https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?auto=format&fit=crop&w=1800&q=88",
-        "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1800&q=88"
-      ],
-      description: "Bu alan örnek portföy içeriğidir. Gerçek mülk bilgileri, görseller ve açıklama müşteri tesliminde güncellenmelidir."
-    },
-    {
-      id: "besiktas-loft",
-      code: "MR-005",
-      title: "Modern detaylarla tasarlanmış loft",
-      deal: "rent",
-      type: "Loft",
-      city: "İstanbul",
-      district: "Beşiktaş",
-      neighborhood: "Akatlar",
-      price: 92000,
-      area: 118,
-      rooms: "2+1",
-      baths: 2,
-      floor: "5 / 9",
-      featured: false,
-      cover: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1400&q=85",
-      gallery: [
-        "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1800&q=88",
-        "https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=1800&q=88"
-      ],
-      description: "Bu alan örnek portföy içeriğidir. Gerçek mülk bilgileri, görseller ve açıklama müşteri tesliminde güncellenmelidir."
-    },
-    {
-      id: "cesme-land",
-      code: "MR-006",
-      title: "Doğayla iç içe yatırım arazisi",
-      deal: "sale",
-      type: "Arsa",
-      city: "İzmir",
-      district: "Çeşme",
-      neighborhood: "Reisdere",
-      price: 11750000,
-      area: 920,
-      rooms: "",
-      baths: 0,
-      floor: "—",
-      featured: false,
-      cover: "https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1400&q=85",
-      gallery: [
-        "https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1800&q=88"
-      ],
-      description: "Bu alan örnek portföy içeriğidir. Gerçek mülk bilgileri, görseller ve açıklama müşteri tesliminde güncellenmelidir."
+      number: "03",
+      name: "Davutpaşa & Çevre İlçeler",
+      note: "Ticari alan · Ofis · Yatırım",
+      description: "İş ve ulaşım akslarına yakın çevrede konutun yanı sıra ofis, dükkân ve farklı ticari gayrimenkul ihtiyaçlarına odaklanıyoruz.",
+      expertise: "Kullanım amacı, erişilebilirlik, çevresel gelişim ve yatırım hedefleri üzerinden danışmanlık.",
+      image: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1400&q=85"
     }
+  ],
+  services: [
+    { number: "01", title: "Satış danışmanlığı", detail: "Gayrimenkulünüzün konumunu ve özelliklerini değerlendirerek doğru satış sürecini planlarız." },
+    { number: "02", title: "Kiralama danışmanlığı", detail: "Mülk sahipleri ve kiracı adayları için ihtiyaçlara uygun, şeffaf bir süreç yürütürüz." },
+    { number: "03", title: "Yatırım danışmanlığı", detail: "Bölge, kullanım amacı ve yatırım hedeflerini birlikte değerlendirmenize yardımcı oluruz." },
+    { number: "04", title: "Ticari gayrimenkul", detail: "Dükkân, ofis ve iş yeri arayışlarında konum ve kullanım kriterlerini önceliklendiririz." },
+    { number: "05", title: "Kentsel dönüşüm süreci", detail: "Bina ve bölge dinamiklerini anlamanız için ihtiyaç duyduğunuz gayrimenkul danışmanlığını sunarız." }
+  ],
+  values: [
+    { number: "01", title: "Yerel bilgi", text: "Mahalleleri yalnızca haritada değil, günlük yaşam ve kullanım ihtiyaçlarıyla birlikte ele alırız." },
+    { number: "02", title: "Şeffaf iletişim", text: "Sürecin her aşamasında açık, anlaşılır ve ulaşılabilir olmayı önemseriz." },
+    { number: "03", title: "İhtiyaca odaklılık", text: "Hazır çözümler yerine, kararınızı etkileyen öncelikleri birlikte netleştiririz." }
   ]
 };
