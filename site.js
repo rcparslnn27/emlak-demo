@@ -88,6 +88,7 @@
       <main id="main" tabindex="-1"></main>
       ${footer()}
       ${hasWhatsapp ? `<a class="whatsapp-float" href="${e(whatsappHref())}" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp üzerinden iletişime geç"> <span class="wa-icon">✳</span><span>WhatsApp</span></a>` : ""}
+      <button class="scroll-cue" id="scroll-cue" type="button" aria-label="Aşağı kaydır"><span aria-hidden="true">↓</span></button>
       ${C.demo ? '<div class="demo-ribbon">DEMO TASARIMI · ÖRNEK İÇERİK</div>' : ""}
       <dialog class="privacy-dialog" id="privacy-dialog" aria-labelledby="privacy-title">
         <form method="dialog"><button class="privacy-close" aria-label="Kapat">×</button></form>
@@ -108,7 +109,28 @@
     nav.addEventListener("click", event => {
       if (event.target.closest("a")) closeMenu();
     });
-    window.addEventListener("scroll", () => $(".site-header")?.classList.toggle("is-scrolled", window.scrollY > 24), { passive: true });
+    const scrollCue = $("#scroll-cue");
+    const updateScrollCue = () => {
+      const atTop = window.scrollY < 320;
+      if (!scrollCue) return;
+      scrollCue.querySelector("span").textContent = atTop ? "↓" : "↑";
+      scrollCue.setAttribute("aria-label", atTop ? "Aşağı kaydır" : "Sayfanın en üstüne çık");
+    };
+    scrollCue?.addEventListener("click", () => {
+      if (window.scrollY >= 320) {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        return;
+      }
+      const nextSection = Array.from(document.querySelectorAll("#main section"))
+        .find(section => section.getBoundingClientRect().top > 80);
+      if (nextSection) nextSection.scrollIntoView({ behavior: "smooth", block: "start" });
+      else window.scrollTo({ top: document.documentElement.scrollHeight, behavior: "smooth" });
+    });
+    window.addEventListener("scroll", () => {
+      $(".site-header")?.classList.toggle("is-scrolled", window.scrollY > 24);
+      updateScrollCue();
+    }, { passive: true });
+    updateScrollCue();
   }
 
   function closeMenu() {
