@@ -332,3 +332,91 @@ button { color: inherit; }
 .privacy-close { width: 34px; height: 34px; border: 1px solid var(--line); background: transparent; color: var(--ink); cursor: pointer; font-size: 22px; }
 .privacy-dialog form:last-child { margin-top: 25px; }
 .privacy-dialog .button { min-width: 130px; }
+
+
+/* WEBÇİZİM readability & navigation refinement */
+body {
+  color: #121b16;
+  font-size: 16px;
+  line-height: 1.72;
+}
+.announcement { font-size: 10px; }
+.primary-nav { font-size: 13px; }
+.hero-kicker, .eyebrow { font-size: 10px; }
+.hero-copy { font-size: 16px; line-height: 1.85; }
+.button { font-size: 12px; }
+.text-link { font-size: 12px; }
+.hero-side-note, .hero-scroll { font-size: 9px; }
+.section-index { font-size: 10px; }
+.intro-copy p, .about-body p { color: #4f574f; font-size: 16px; line-height: 1.85; }
+.underlined-link { font-size: 12px; }
+.property-location { font-size: 11px; }
+.property-info h3 { font-size: clamp(21px, 2.1vw, 27px); }
+.property-meta { color: #555d55; font-size: 12px; }
+.property-bottom strong { font-size: 23px; }
+.property-bottom span { font-size: 11px; }
+.property-badge { font-size: 9px; }
+.value-item p { color: #535a52; font-size: 14px; line-height: 1.7; }
+.services-heading > p:last-child { font-size: 15px; }
+.service-row strong { font-size: 24px; }
+.service-row small { font-size: 12px; }
+.section-description { color: #535a52; font-size: 14px; }
+.area-bottom small { font-size: 12px; }
+.contact-intro > p:not(.eyebrow) { color: #535a52; font-size: 15px; line-height: 1.8; }
+.contact-line span:first-child, .contact-address > span { font-size: 9px; }
+.contact-line strong { font-size: 17px; }
+.contact-address p { font-size: 21px; }
+.contact-address small, .contact-address a { font-size: 12px; }
+.form-heading > span { font-size: 10px; }
+.form-heading p { font-size: 14px; }
+.contact-form label { font-size: 12px; }
+.contact-form input:not([type=checkbox]), .contact-form select, .contact-form textarea { font-size: 14px; padding: 13px 0; }
+.contact-form .privacy-check { font-size: 11px; line-height: 1.75; }
+.form-note { font-size: 11px; }
+.footer-nav { font-size: 13px; }
+.footer-label { font-size: 9px; }
+.footer-brand p { font-size: 20px; }
+.footer-bottom { font-size: 11px; }
+.listing-hero-inner > p:last-child { font-size: 15px; }
+.scroll-cue {
+  position: fixed;
+  z-index: 89;
+  left: 50%;
+  bottom: 22px;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 1px solid rgba(18, 27, 22, .2);
+  border-radius: 50%;
+  background: rgba(247, 245, 238, .96);
+  color: #121b16;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, .13);
+  font: 400 25px/1 var(--sans);
+  cursor: pointer;
+  transform: translateX(-50%);
+  transition: background .2s, color .2s, box-shadow .2s, transform .2s;
+  backdrop-filter: blur(10px);
+}
+.scroll-cue:hover {
+  background: #121b16;
+  color: #f7f5ee;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .2);
+}
+.scroll-cue:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+.contact-form button:disabled { opacity: .65; cursor: wait; }
+@media (max-width: 760px) {
+  body { font-size: 16px; }
+  .primary-nav { font-size: 16px; }
+  .hero-copy { font-size: 16px; }
+  .intro-copy p, .about-body p { font-size: 16px; }
+  .service-row strong { font-size: 20px; }
+  .service-row small { font-size: 12px; }
+  .contact-form label { font-size: 12px; }
+  .contact-form input:not([type=checkbox]), .contact-form select, .contact-form textarea { font-size: 16px; }
+  .scroll-cue { bottom: 18px; width: 46px; height: 46px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .scroll-cue { transition: none; }
+}
