@@ -69,10 +69,10 @@
           <span></span><span></span>
         </button>
         <nav class="primary-nav" id="primary-nav" aria-label="Ana menü">
-          <a href="#hakkimizda">Hakkımızda</a>
-          <a href="#bolgeler">Uzmanlık bölgeleri</a>
-          <a href="#hizmetler">Hizmetler</a>
-          <a class="nav-contact" href="#iletisim">İletişim <span aria-hidden="true">↗</span></a>
+          <a href="#hakkimizda" data-scroll-to="hakkimizda">Hakkımızda</a>
+          <a href="#bolgeler" data-scroll-to="bolgeler">Uzmanlık bölgeleri</a>
+          <a href="#hizmetler" data-scroll-to="hizmetler">Hizmetler</a>
+          <a class="nav-contact" href="#iletisim" data-scroll-to="iletisim">İletişim <span aria-hidden="true">↗</span></a>
         </nav>
       </header>`;
   }
@@ -382,20 +382,74 @@
       if (event.key === "Escape") closeMenu();
     });
     document.addEventListener("click", event => {
-      const anchor = event.target.closest('a[href^="#"]');
+      const clicked = event.target instanceof Element ? event.target : null;
+      const anchor = clicked?.closest('a[href^="#"]');
       if (!anchor || anchor.hasAttribute("data-legal")) return;
-      const id = decodeURIComponent(anchor.getAttribute("href").slice(1));
+
+      let id = anchor.dataset.scrollTo || "";
+      if (!id) {
+        try { id = decodeURIComponent(anchor.getAttribute("href").slice(1)); }
+        catch { return; }
+      }
       const target = document.getElementById(id);
       if (!target) return;
+
       event.preventDefault();
+      event.stopPropagation();
       closeMenu();
       if (location.hash !== "#" + id) history.pushState(null, "", "#" + id);
-      target.scrollIntoView({ behavior: "smooth", block: "start" });
-    });
+
+      const stickyHeader = $(".site-header");
+      const headerHeight = stickyHeader ? stickyHeader.getBoundingClientRect().height : 0;
+      const targetTop = window.scrollY + target.getBoundingClientRect().top - headerHeight - 10;
+      window.scrollTo({ top: Math.max(0, targetTop), behavior: "smooth" });
+    }, true);
     const headerEl = $(".site-header");
     const updateHeader = () => headerEl?.classList.toggle("is-scrolled", window.scrollY > 24);
     window.addEventListener("scroll", updateHeader, { passive: true });
     updateHeader();
+  }
+
+  function bindWhatsAppPlacement() {
+    const button = $(".whatsapp-float");
+    if (!button) return;
+
+    const obstructingZones = [".hero", "#iletisim", ".site-footer"];
+    const setHidden = hidden => {
+      button.classList.toggle("is-obstructed", hidden);
+      button.setAttribute("aria-hidden", String(hidden));
+      button.tabIndex = hidden ? -1 : 0;
+    };
+
+    if ("IntersectionObserver" in window) {
+      const visibleZones = new Set();
+      const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) visibleZones.add(entry.target);
+          else visibleZones.delete(entry.target);
+        });
+        setHidden(visibleZones.size > 0);
+      }, { threshold: 0 });
+
+      obstructingZones.forEach(selector => {
+        const zone = $(selector);
+        if (zone) observer.observe(zone);
+      });
+      return;
+    }
+
+    const update = () => {
+      const overlaps = obstructingZones.some(selector => {
+        const zone = $(selector);
+        if (!zone) return false;
+        const rect = zone.getBoundingClientRect();
+        return rect.top < window.innerHeight && rect.bottom > 0;
+      });
+      setHidden(overlaps);
+    };
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    update();
   }
 
   let revealObserver;
@@ -431,4 +485,5 @@
   bindNavigation();
   bindLegalDialog();
   home();
+  bindWhatsAppPlacement();
 })();

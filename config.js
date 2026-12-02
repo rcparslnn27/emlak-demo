@@ -30,7 +30,7 @@ window.SITE_CONFIG = {
     phone: "+90 212 000 00 00",
     whatsapp: "902120000000",
     email: "merhaba@mira-gayrimenkul.example",
-    address: "Esenler Merkez, Esenler / İstanbul (örnek adres)",
+    address: "Esenler Merkez, Esenler / İstanbul",
     mapQuery: "Esenler Merkez, Esenler, İstanbul",
     hours: "Pazartesi – Cumartesi · 09.00 – 18.00",
     instagram: "",
