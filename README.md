@@ -1,4 +1,4 @@
-# WebÇizim · EVARNİVA Premium Gayrimenkul Demo
+# WebÇizim · EVARNİVA Gayrimenkul Web Sitesi
 
 Özgün tasarımlı, tek sayfalı ve müşteri bazında düzenlenebilir emlak ofisi tanıtım sitesi.
 
@@ -22,9 +22,9 @@ Bu bir tanıtım sitesidir. İlan listesi, ilan detayları, portföy yönetimi, 
 - theme: lacivert, altın ve açık zemin renkleri (HEX)
 - trustItems: hero altındaki üç bilgi başlığı
 - services: hizmet kartlarının başlıkları, kısa açıklamaları ve görselleri
-- testimonials: gerçek ve izin alınmış müşteri yorumları
-- stats: müşterinin doğrulanmış rakamları; demo değerlerini mutlaka değiştirin
-- contact: telefon, telefon görünümü, WhatsApp, e-posta, adres, saatler, sosyal medya hesapları ve KVKK aydınlatma metni bağlantısı
+- testimonials: gerçek ve izin alınmış müşteri yorumları; boş bırakılırsa yorum bölümü gösterilmez
+- stats: doğrulanmış rakamlar; boş bırakılırsa istatistik bölümü gösterilmez
+- contact: telefon, telefon görünümü, WhatsApp, e-posta, adres, saatler, sosyal medya hesapları ve KVKK aydınlatma metni bağlantısı; boş alanlar gösterilmez
 - form.web3formsAccessKey: ilgili müşterinin Web3Forms Access Key değeri
 - form.subjectPrefix: forma gönderilecek e-postanın konu ön eki
 - footer: alt bilgi metni, telif adı ve WebÇizim imzası
@@ -39,18 +39,17 @@ Bu bir tanıtım sitesidir. İlan listesi, ilan detayları, portföy yönetimi, 
 
 Web3Forms Access Key, statik sitelerde istemci tarafında kullanılmak üzere tasarlanmıştır ve gizli sunucu parolası değildir. Anahtarın gönderi kabulünü kötüye kullanım ve spam açısından izleyin. Resmî belgeler: https://docs.web3forms.com/getting-started/api-reference ve https://docs.web3forms.com/how-to-guides/html-and-javascript
 
-## Demo içeriği uyarısı
-- demo: true iken footer'da demo rozeti görünür.
-- Müşteri yorumları örnektir. Gerçek yorumlar ve izinler olmadan yayınlamayın; demo: false yaptığınızda örnek uyarısı gizlenir.
-- İstatistik rakamları örnektir. Gerçek, doğrulanmış değerlerle değiştirin; örnek veri notları demo: false olduğunda gizlenir.
-- Telefon, e-posta, adres ve sosyal medya bağlantıları boş/örnek ayarlıdır.
-- Form anahtarı YOUR_WEB3FORMS_ACCESS_KEY olarak kaldığı sürece form gönderimi başlamaz.
+## Gerçek içerik yapılandırması
+- Müşteri yorumları yalnızca gerçek içerik ve yayın izni sağlandığında testimonials alanına eklenmelidir.
+- İstatistikler yalnızca doğrulanmış değerlerle stats alanına eklenmelidir.
+- Yapılandırılmamış iletişim alanları kullanıcıya placeholder olarak gösterilmez.
+- Form anahtarı yapılandırılmamışsa gönderim başlamaz ve kullanıcıya açıklayıcı durum mesajı gösterilir.
 - KVKK/aydınlatma metni ve açık rıza gereksinimleri, müşterinin gerçek veri işleme faaliyetlerine göre ayrıca hukukî kontrolden geçirilmelidir.
 
 ## Dosyalar
 - index.html: SEO meta etiketleri, fontlar ve dosya bağlantıları
 - config.js: müşteri tarafından düzenlenecek içerik/marka ayarları
-- site.js: HTML üretimi, menü, hero slider, sayaçlar, parallax, yorum kaydırma ve Web3Forms
+- site.js: HTML üretimi, menü, hero slider ve dokunmatik kaydırma, sayaçlar, parallax, yorum kaydırma ve Web3Forms
 - style.css: tüm görünüm, hareket ve responsive kurallar
 - CNAME: WebÇizim demo alan adı eşlemesi
 
