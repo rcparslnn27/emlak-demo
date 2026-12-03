@@ -1,39 +1,35 @@
-# WebÇizim · Bölge Odaklı Kurumsal Emlak Sitesi
+# WebÇizim · Sabır Emlak Tanıtım Sitesi Demo
 
-Bu proje, WebÇizim'in farklı emlak ofislerine uyarlayarak teslim edebileceği statik kurumsal web sitesi demosudur.
+Bu depo, WebÇizim'in emlak ofislerine sunabileceği tek sayfalı kurumsal tanıtım sitesi örneğidir. Tasarım, Sabır Emlak'ın herkese açık web sitesindeki görsel akıştan esinlenerek yeniden düzenlenmiştir.
 
-## Site yapısı
+## İçerik
 
-- Kurumsal ana sayfa ve marka anlatımı
-- Uzmanlık bölgeleri ve bölgesel danışmanlık içerikleri
-- Satış, kiralama, yatırım, ticari gayrimenkul ve kentsel dönüşüm danışmanlığı
-- Telefon, WhatsApp, e-posta ve harita bağlantıları
-- İletişim formu (Web3Forms ile yapılandırılabilir)
-- Gizlilik ve kişisel veriler hakkında bilgilendirme penceresi
-- Mobil uyumlu, erişilebilir ve arama motoru dostu yapı
+- Büyük görselli ve üç slaytlı tanıtım alanı
+- Sabit gezinme menüsü ve mobil menü
+- Hakkımızda ve çalışma ilkeleri
+- Konut, kiralama, arsa ve ticari gayrimenkul hizmet kartları
+- Çalışma yaklaşımı
+- İletişim alanı, örnek form ve Nizip haritası
+- Mobil uyumlu düzen ve erişilebilir gezinme
 
-Bu projede ilan listeleme, ilan detay sayfası, arama/filtreleme, yönetici girişi, admin paneli, ilan ekleme paneli veya veritabanı bulunmaz.
+## Kapsam dışı
 
-## Yeni müşteriye uyarlama
+Bu demo yalnızca tanıtım sayfasıdır. İlan listeleme, ilan detayları, portföy veritabanı, blog, arama/filtreleme, kullanıcı girişi, yönetim paneli veya ilan ekleme/düzenleme sistemi içermez.
 
-Öncelikle `config.js` dosyasını düzenleyin:
+## İşletmeye uyarlama
 
-1. `demo: false` yapın.
-2. `brand` alanında marka adı, logo harfi, açıklama, slogan ve görselleri değiştirin.
-3. `theme` alanındaki renkleri müşterinin kurumsal kimliğine göre ayarlayın.
-4. `contact` alanına işletmenin gerçek telefon, WhatsApp, e-posta, adres, harita sorgusu ve sosyal medya bilgilerini girin.
-5. `areas` dizisini işletmenin gerçekten hizmet verdiği bölgeler ve uzmanlıklarıyla güncelleyin.
-6. `services` dizisini işletmenin sunduğu hizmetlere göre düzenleyin.
-7. Form kullanılacaksa `form.web3formsAccessKey` alanına müşteriye ait Web3Forms anahtarını girin. Anahtar tanımlı değilse form mesaj göndermez; ziyaretçiye telefon veya WhatsApp ile iletişim alternatifi gösterilir.
-8. `index.html` içindeki başlık, açıklama ve sosyal paylaşım görsellerini müşteriye göre güncelleyin.
-9. KVKK ve gizlilik metinlerini gerçek veri sorumlusu, veri işleme amaçları ve iletişim bilgileriyle tamamlayıp hukuki kontrolden geçirin.
+1. config.js içindeki demo değerini gerçek teslimatta false yapın.
+2. Marka adı, logo harfi, hero metinleri ve görselleri güncelleyin.
+3. theme alanında renkleri işletmenin kurumsal kimliğine göre değiştirin.
+4. Telefon, WhatsApp, e-posta, adres ve harita sorgusunu gerçek işletme bilgileriyle doldurun.
+5. Hizmet ve çalışma ilkeleri metinlerini işletmenin gerçek hizmetlerine göre düzenleyin.
+6. Demo form gönderimi kapalıdır. Gerçek teslimatta güvenli bir form servisine bağlayın veya formun e-posta taslağı davranışını kullanın.
+7. Sayfa başlığı, meta açıklaması ve sosyal paylaşım görselini index.html içinde kontrol edin.
 
-İletişim alanındaki varsayılan bilgiler demo örneğidir; müşteriye teslim öncesinde mutlaka değiştirilmelidir.
+Varsayılan iletişim bilgileri örnektir. Yayına alınmadan önce değiştirilmelidir.
 
-## Yerel önizleme
+## Teknik yapı
 
-Proje statik HTML/CSS/JavaScript kullanır. VS Code Live Server ile açılabilir; build aracı veya veritabanı gerektirmez.
+Statik HTML, CSS ve JavaScript kullanır. Derleme aracı veya veritabanı gerektirmez. VS Code Live Server ya da GitHub Pages gibi statik hosting ortamlarında çalıştırılabilir.
 
-## Yayınlama
-
-GitHub Pages veya uygun bir statik hosting servisine bağlanabilir. Özel alan adı için `CNAME` dosyasını ve DNS kayıtlarını hosting sağlayıcısının talimatlarına göre düzenleyin.
+Özel alan adı yönlendirmesi için depodaki CNAME dosyası korunmuştur.
