@@ -8,8 +8,8 @@
 3. Bilgi / güven şeridi
 4. Marka tanıtımı ve görsel kolaj
 5. Dört hizmet kartı: konut alım-satım, kiralama, arsa-arazi, ticari gayrimenkul
-6. Yatay kaydırılabilir örnek müşteri yorumları
-7. Animasyonlu demo istatistik sayaçları
+6. Yatay kaydırılabilir müşteri yorumları
+7. Doğrulanmış veriler için animasyonlu istatistik sayaçları
 8. Cam efekti Web3Forms iletişim alanı
 9. Sosyal medya bağlantıları ve WebÇizim imzalı footer
 
@@ -51,6 +51,6 @@ Web3Forms Access Key, statik sitelerde istemci tarafında kullanılmak üzere ta
 - config.js: müşteri tarafından düzenlenecek içerik/marka ayarları
 - site.js: HTML üretimi, menü, hero slider ve dokunmatik kaydırma, sayaçlar, parallax, yorum kaydırma ve Web3Forms
 - style.css: tüm görünüm, hareket ve responsive kurallar
-- CNAME: WebÇizim demo alan adı eşlemesi
+- CNAME: WebÇizim alan adı eşlemesi
 
 Derleme sistemi veya veritabanı gerekmez. VS Code Live Server ile önizleyebilir ve GitHub Pages gibi statik hosting ortamında yayınlayabilirsiniz.
