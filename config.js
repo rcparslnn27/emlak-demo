@@ -1,11 +1,9 @@
 /*
-  EVARNİVA — WebÇizim Premium Gayrimenkul Demo
+  EVARNİVA — WebÇizim Premium Gayrimenkul Web Sitesi
   Yeni müşteriye uyarlamak için öncelikle bu dosyayı düzenleyin.
   Renk, marka, metin, fotoğraf, hizmet, yorum, sayaç, iletişim ve form ayarları buradadır.
 */
 window.SITE_CONFIG = {
-  demo: true,
-
   brand: {
     name: "EVARNİVA",
     descriptor: "GAYRİMENKUL DANIŞMANLIĞI",
@@ -101,39 +99,21 @@ window.SITE_CONFIG = {
     }
   ],
 
-  testimonials: [
-    {
-      quote: "İhtiyacımızı dinleyen ve her aşamada açık iletişim kuran bir yaklaşım. Yeni evimize kavuşma sürecimiz çok daha anlaşılır ilerledi.",
-      name: "Örnek müşteri",
-      detail: "Konut danışmanlığı"
-    },
-    {
-      quote: "Seçenekleri acele etmeden değerlendirdik. Sorularımıza net cevaplar almak karar vermemizi kolaylaştırdı.",
-      name: "Örnek müşteri",
-      detail: "Kiralama danışmanlığı"
-    },
-    {
-      quote: "İlk görüşmeden son adıma kadar iletişim düzenliydi. Ne yapacağımızı ve sıradaki adımı hep bildik.",
-      name: "Örnek müşteri",
-      detail: "Gayrimenkul danışmanlığı"
-    }
-  ],
+  // Gerçek müşteri yorumu, yayın izni alınmış isim ve isteğe bağlı puanı ekleyin.
+  testimonials: [],
 
-  stats: [
-    { value: 12, suffix: "+", label: "Yıllık deneyim", note: "Örnek demo verisi" },
-    { value: 250, suffix: "+", label: "Mutlu müşteri", note: "Örnek demo verisi" },
-    { value: 500, suffix: "+", label: "Tamamlanan işlem", note: "Örnek demo verisi" },
-    { value: 15, suffix: "+", label: "Hizmet bölgesi", note: "Örnek demo verisi" }
-  ],
+  // Yalnızca doğrulanmış istatistik değerlerini ekleyin.
+  stats: [],
 
   contact: {
     phone: "",
     phoneDisplay: "",
     whatsapp: "",
+    whatsappDisplay: "",
     email: "",
     emailDisplay: "",
-    address: "Firma adresi eklenecek",
-    hours: "Çalışma saatleri eklenecek",
+    address: "",
+    hours: "",
     instagram: "",
     facebook: "",
     linkedin: "",

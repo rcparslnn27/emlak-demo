@@ -29,3 +29,61 @@
 @media(max-width:380px){.service-card{grid-template-columns:38% 1fr}.service-card-copy{padding:16px 12px}.service-card-copy h3{font-size:15px}.stat-number{font-size:37px}}
 @keyframes lightSweep{0%,52%{left:-55%;opacity:0}58%{opacity:.18}78%{left:130%;opacity:.12}100%{left:130%;opacity:0}}@keyframes orbitFloat{from{translate:0 -12px}to{translate:0 18px}}@keyframes spin{to{transform:rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.js-ready .reveal:not(.is-visible),.reveal{opacity:1!important;transform:none!important}.hero-background img{transform:none!important}.hero-light-beam,.hero-orbit{animation:none!important}.cursor-glow{display:none!important}}
+
+
+/* Responsive integrity overrides — preserve the existing motion and visual effects. */
+#app, main, .container, .header-inner, .about-layout, .services-heading,
+.testimonials-heading, .service-grid, .contact-layout, .footer-main,
+.footer-bottom, .about-layout > *, .services-heading > *, .testimonials-heading > *,
+.contact-layout > *, .footer-main > *, .service-card, .service-card-copy,
+.contact-info, .contact-form-card, .form-row > * {
+  min-width: 0;
+}
+html, body, #app { max-width: 100%; overflow-x: clip; }
+.about-section, .services-section, .testimonials-section, .stats-section,
+.contact-section, .site-footer { overflow-x: clip; }
+#anasayfa, #hakkimizda, #hizmetler, #yorumlar, #iletisim {
+  scroll-margin-top: calc(var(--header-height) + 20px);
+}
+.hero { touch-action: pan-y; }
+.hero-arrows button {
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+}
+@media (max-width: 767px) {
+  .about-layout { grid-template-columns: minmax(0, 1fr); }
+  .service-grid { grid-template-columns: minmax(0, 1fr); }
+  .service-card { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); }
+  .service-card-copy, .service-card-image { min-width: 0; }
+  .contact-layout { grid-template-columns: minmax(0, 1fr); }
+  .form-row { grid-template-columns: minmax(0, 1fr); }
+  .field-label input, .field-label select, .field-label textarea {
+    min-width: 0;
+    font-size: 16px;
+    line-height: 1.45;
+  }
+  .hero-inner { padding-bottom: 154px; }
+  .hero-bottom { right: var(--gutter); bottom: 17px; left: var(--gutter); }
+  .hero-slider-controls { justify-content: flex-end; gap: 10px; }
+  .hero-arrows { display: flex; gap: 6px; }
+  .hero-arrows button { flex: 0 0 44px; }
+  .contact-form-card, .contact-info { width: 100%; }
+}
+@media (max-width: 560px) {
+  .hero-slider-controls { gap: 8px; }
+  .hero-count { gap: 5px; }
+  .hero-count i { width: 18px; }
+  .hero-arrows { gap: 5px; }
+  .hero-bottom { bottom: 13px; }
+}
+@media (max-width: 380px) {
+  .hero-slider-controls { gap: 6px; }
+  .hero-count { gap: 4px; }
+  .hero-count i { width: 12px; }
+  .hero-dots { gap: 6px; }
+  .hero-arrows { gap: 4px; }
+  .hero-arrows button { width: 44px; height: 44px; }
+  .service-card { grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr); }
+}

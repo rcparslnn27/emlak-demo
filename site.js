@@ -5,6 +5,7 @@
   const BRAND = CONFIG.brand || {};
   const CONTACT = CONFIG.contact || {};
   const FORM = CONFIG.form || {};
+  const hasTestimonials = Array.isArray(CONFIG.testimonials) && CONFIG.testimonials.some(item => item && String(item.quote || "").trim() && String(item.name || "").trim());
   const $ = (selector, root = document) => root.querySelector(selector);
   const $$ = (selector, root = document) => Array.from(root.querySelectorAll(selector));
   const app = $("#app");
@@ -109,7 +110,7 @@
             '<a href="#anasayfa">Ana Sayfa</a>',
             '<a href="#hakkimizda">Hakkımızda</a>',
             '<a href="#hizmetler">Hizmetler</a>',
-            '<a href="#yorumlar">Yorumlar</a>',
+            (hasTestimonials ? '<a href="#yorumlar">Yorumlar</a>' : ''),
             '<a class="nav-contact" href="#iletisim">İletişim <span>↗</span></a>',
           '</nav>',
         '</div>',
@@ -225,7 +226,8 @@
   }
 
   function renderTestimonials() {
-    const testimonials = Array.isArray(CONFIG.testimonials) ? CONFIG.testimonials : [];
+    const testimonials = Array.isArray(CONFIG.testimonials) ? CONFIG.testimonials.filter(item => item && String(item.quote || "").trim() && String(item.name || "").trim()) : [];
+    if (!testimonials.length) return "";
     return [
       '<section class="testimonials-section section-space" id="yorumlar">',
         '<div class="container">',
@@ -234,35 +236,40 @@
             '<div class="testimonial-controls"><button type="button" data-testimonial-prev aria-label="Önceki yorum">←</button><button type="button" data-testimonial-next aria-label="Sonraki yorum">→</button></div>',
           '</div>',
           '<div class="testimonial-viewport"><div class="testimonial-track" id="testimonial-track">',
-            testimonials.map((item, index) => [
-              '<article class="testimonial-card reveal" style="--testimonial-index:', index, '">',
-                '<div class="testimonial-stars" aria-label="Örnek beş yıldızlı değerlendirme">★★★★★</div>',
-                '<span class="quote-mark" aria-hidden="true">“</span>',
-                '<blockquote>', escapeHtml(item.quote || ""), '</blockquote>',
-                '<div class="testimonial-person"><span class="person-avatar">', escapeHtml((item.name || "Ö").trim().charAt(0).toLocaleUpperCase("tr")), '</span>',
-                  '<div><strong>', escapeHtml(item.name || ""), '</strong><small>', escapeHtml(item.detail || ""), '</small></div>',
-                  '<span class="testimonial-index">0', index + 1, '</span>',
-                '</div>',
-              '</article>'
-            ].join("")).join(""),
+            testimonials.map((item, index) => {
+              const rating = Number(item.rating);
+              const validRating = Number.isFinite(rating) && rating >= 1 && rating <= 5;
+              const stars = validRating ? '<div class="testimonial-stars" aria-label="5 üzerinden ' + rating + ' yıldız">' + "★".repeat(Math.round(rating)) + '</div>' : '';
+              return [
+                '<article class="testimonial-card reveal" style="--testimonial-index:', index, '">',
+                  stars,
+                  '<span class="quote-mark" aria-hidden="true">“</span>',
+                  '<blockquote>', escapeHtml(item.quote), '</blockquote>',
+                  '<div class="testimonial-person"><span class="person-avatar">', escapeHtml(item.name.trim().charAt(0).toLocaleUpperCase("tr")), '</span>',
+                    '<div><strong>', escapeHtml(item.name), '</strong><small>', escapeHtml(item.detail || ""), '</small></div>',
+                    '<span class="testimonial-index">', String(index + 1).padStart(2, "0"), '</span>',
+                  '</div>',
+                '</article>'
+              ].join("");
+            }).join(""),
           '</div></div>',
-          CONFIG.demo ? '<p class="demo-disclaimer">Yorumlar bu demo tasarımında örnek içeriktir; gerçek müşteri değerlendirmeleriyle değiştirilmelidir.</p>' : '',
         '</div>',
       '</section>'
     ].join("");
   }
 
   function renderStats() {
-    const stats = Array.isArray(CONFIG.stats) ? CONFIG.stats : [];
+    const stats = Array.isArray(CONFIG.stats) ? CONFIG.stats.filter(item => item && item.value !== null && item.value !== undefined && String(item.value).trim() !== "" && Number.isFinite(Number(item.value)) && String(item.label || "").trim()) : [];
+    if (!stats.length) return "";
     return [
-      '<section class="stats-section" aria-label="Örnek başarı istatistikleri"><div class="stats-backdrop"></div><div class="container stats-content">',
+      '<section class="stats-section" aria-label="Marka istatistikleri"><div class="stats-backdrop"></div><div class="container stats-content">',
         '<div class="stats-heading reveal"><p class="eyebrow eyebrow-gold">BİRLİKTE BÜYÜYEN HİKÂYELER</p><h2>Her rakamın ardında <em>bir hikâye.</em></h2></div>',
         '<div class="stats-grid">',
           stats.map((item, index) => [
             '<article class="stat-item reveal" style="--stat-index:', index, '">',
-              '<span class="stat-number"><b data-count="', Number(item.value) || 0, '">0</b><i>', escapeHtml(item.suffix || "+"), '</i></span>',
-              '<strong>', escapeHtml(item.label || ""), '</strong>',
-              (CONFIG.demo ? '<small>' + escapeHtml(item.note || "Örnek demo verisi") + '</small>' : (item.note && item.note !== "Örnek demo verisi" ? '<small>' + escapeHtml(item.note) + '</small>' : '')),
+              '<span class="stat-number"><b data-count="', Number(item.value), '">0</b><i>', escapeHtml(item.suffix || ""), '</i></span>',
+              '<strong>', escapeHtml(item.label), '</strong>',
+              (String(item.note || "").trim() ? '<small>' + escapeHtml(item.note) + '</small>' : ''),
             '</article>'
           ].join("")).join(""),
         '</div>',
@@ -271,16 +278,26 @@
   }
 
   function contactLine(label, value, href) {
+    const cleanValue = String(value || "").trim();
+    if (!cleanValue) return "";
     return '<div class="contact-detail"><span>' + escapeHtml(label) + '</span>' +
-      (href ? '<a href="' + escapeHtml(href) + '">' + escapeHtml(value) + ' <i>↗</i></a>' :
-        '<strong>' + escapeHtml(value || "Bilgi eklenecek") + '</strong>') + '</div>';
+      (href ? '<a href="' + escapeHtml(href) + '">' + escapeHtml(cleanValue) + ' <i>↗</i></a>' :
+        '<strong>' + escapeHtml(cleanValue) + '</strong>') + '</div>';
   }
 
   function renderContact() {
     const phone = telUrl(CONTACT.phone);
-    const whatsapp = whatsAppUrl(CONTACT.whatsapp || CONTACT.phone);
-    const emailHref = CONTACT.email && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(CONTACT.email) ? "mailto:" + CONTACT.email : "";
+    const whatsapp = whatsAppUrl(CONTACT.whatsapp);
+    const email = String(CONTACT.email || "").trim();
+    const emailHref = email && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ? "mailto:" + email : "";
     const services = Array.isArray(CONFIG.services) ? CONFIG.services : [];
+    const details = [
+      contactLine("TELEFON", phone ? (CONTACT.phoneDisplay || CONTACT.phone) : "", phone),
+      contactLine("WHATSAPP", whatsapp ? (CONTACT.whatsappDisplay || "WhatsApp üzerinden yazın") : "", whatsapp),
+      contactLine("E-POSTA", emailHref ? (CONTACT.emailDisplay || email) : "", emailHref),
+      contactLine("OFİS", CONTACT.address, "")
+    ].filter(Boolean).join("");
+    const hours = String(CONTACT.hours || "").trim();
     return [
       '<section class="contact-section section-space" id="iletisim">',
         '<div class="contact-ambient contact-ambient-one" aria-hidden="true"></div><div class="contact-ambient contact-ambient-two" aria-hidden="true"></div>',
@@ -290,32 +307,27 @@
           '<div class="contact-layout">',
             '<div class="contact-info reveal">',
               '<p class="contact-lead">Aklınızdaki soruları, beklentilerinizi ve hayallerinizi bizimle paylaşın. Size ulaşmanın en kolay yolunu seçin.</p>',
-              '<div class="contact-details">',
-                contactLine("TELEFON", CONTACT.phoneDisplay || CONTACT.phone || "Firma telefonu eklenecek", phone),
-                contactLine("WHATSAPP", whatsapp ? "WhatsApp üzerinden yazın" : "WhatsApp bilgisi eklenecek", whatsapp),
-                contactLine("E-POSTA", CONTACT.emailDisplay || CONTACT.email || "Firma e-postası eklenecek", emailHref),
-                contactLine("OFİS", CONTACT.address || "Firma adresi eklenecek", ""),
-              '</div>',
-              '<div class="contact-hours"><span class="hours-dot"></span><div><small>ÇALIŞMA SAATLERİ</small><strong>', escapeHtml(CONTACT.hours || "Firma çalışma saatleri eklenecek"), '</strong></div></div>',
+              details ? '<div class="contact-details">' + details + '</div>' : '',
+              hours ? '<div class="contact-hours"><span class="hours-dot"></span><div><small>ÇALIŞMA SAATLERİ</small><strong>' + escapeHtml(hours) + '</strong></div></div>' : '',
             '</div>',
             '<div class="contact-form-card reveal">',
-              '<div class="form-card-top"><span class="form-card-kicker">BİZE MESAJ GÖNDERİN</span><span class="form-card-icon" aria-hidden="true">✧</span></div>',
+              '<div class="form-card-top"><span class="form-card-kicker">BİZE MESAJ GÖNDERİN</span><span class="form-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 2.75 14.35 9.65 21.25 12l-6.9 2.35L12 21.25l-2.35-6.9L2.75 12l6.9-2.35L12 2.75Z" stroke="currentColor" stroke-width="1.15" stroke-linejoin="round"/><path d="m19 2 .55 1.45L21 4l-1.45.55L19 6l-.55-1.45L17 4l1.45-.55L19 2Z" fill="currentColor"/></svg></span></div>',
               '<h3>Sizi dinliyoruz.</h3><p class="form-intro">Formu doldurun, sizinle iletişime geçelim.</p>',
               '<form class="contact-form" id="contact-form" novalidate>',
                 '<input type="hidden" name="subject" value="', escapeHtml(FORM.subjectPrefix || "Web sitesi iletişim talebi"), '">',
-                '<label class="field-label">Adınız soyadınız<input name="name" type="text" autocomplete="name" maxlength="90" required placeholder="Adınızı yazın"></label>',
+                '<label class="field-label">Adınız soyadınız<input name="name" type="text" autocomplete="name" minlength="2" maxlength="90" required placeholder="Adınızı yazın"></label>',
                 '<div class="form-row">',
-                  '<label class="field-label">Telefon<input name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="30" required placeholder="05xx xxx xx xx"></label>',
+                  '<label class="field-label">Telefon<input name="phone" type="tel" autocomplete="tel" inputmode="tel" minlength="10" maxlength="30" required placeholder="05xx xxx xx xx"></label>',
                   '<label class="field-label">E-posta <small>(isteğe bağlı)</small><input name="email" type="email" autocomplete="email" maxlength="120" placeholder="ornek@mail.com"></label>',
                 '</div>',
                 '<label class="field-label">İlgilendiğiniz hizmet<select name="service"><option value="">Seçiniz</option>',
                   services.map(service => '<option value="' + escapeHtml(service.title || "") + '">' + escapeHtml(service.title || "") + '</option>').join(""),
                 '</select></label>',
-                '<label class="field-label">Mesajınız<textarea name="message" rows="3" maxlength="1500" placeholder="Size nasıl yardımcı olabiliriz?"></textarea></label>',
+                '<label class="field-label">Mesajınız<textarea name="message" rows="3" minlength="10" maxlength="1500" required placeholder="Size nasıl yardımcı olabiliriz?"></textarea></label>',
                 '<label class="consent-field"><input type="checkbox" name="consent" value="onaylandi" required><span>İletişim talebime dönüş yapılması amacıyla bilgilerimin kullanılmasına ilişkin ' + (safeWebUrl(CONTACT.privacyUrl) ? '<a href="' + escapeHtml(safeWebUrl(CONTACT.privacyUrl)) + '" target="_blank" rel="noopener noreferrer">aydınlatma metnini</a>' : 'aydınlatma metnini') + ' okudum.</span></label>',
                 '<input type="text" name="botcheck" class="honeypot" tabindex="-1" autocomplete="off" aria-hidden="true">',
                 '<button class="button button-gold form-submit" type="submit"><span>Mesajı gönder</span><i aria-hidden="true">↗</i></button>',
-                '<p class="form-status" id="form-status" role="status" aria-live="polite">Demo formunu etkinleştirmek için config.js dosyasına Web3Forms Access Key ekleyin.</p>',
+                '<p class="form-status" id="form-status" role="status" aria-live="polite">Form üzerinden bize mesaj gönderebilirsiniz.</p>',
               '</form>',
             '</div>',
           '</div>',
@@ -326,15 +338,20 @@
 
   function renderFooter() {
     const phone = telUrl(CONTACT.phone);
+    const email = String(CONTACT.email || "").trim();
+    const emailHref = email && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ? "mailto:" + email : "";
     const socials = [
-      ["Instagram", CONTACT.instagram],
-      ["Facebook", CONTACT.facebook],
-      ["LinkedIn", CONTACT.linkedin]
+      ["Instagram", CONTACT.instagram], ["Facebook", CONTACT.facebook], ["LinkedIn", CONTACT.linkedin]
     ].map(([label, value]) => {
       const url = safeWebUrl(value);
       return url ? '<a href="' + escapeHtml(url) + '" target="_blank" rel="noopener noreferrer">' + label + ' ↗</a>' : "";
     }).filter(Boolean).join("");
     const footer = CONFIG.footer || {};
+    const footerContact = [
+      CONTACT.address ? '<p>' + escapeHtml(CONTACT.address) + '</p>' : "",
+      phone ? '<a href="' + escapeHtml(phone) + '">' + escapeHtml(CONTACT.phoneDisplay || CONTACT.phone) + '</a>' : "",
+      emailHref ? '<a href="' + escapeHtml(emailHref) + '">' + escapeHtml(CONTACT.emailDisplay || email) + '</a>' : ""
+    ].filter(Boolean).join("");
     return [
       '<footer class="site-footer"><div class="footer-top-glow" aria-hidden="true"></div><div class="container">',
         '<div class="footer-main">',
@@ -343,17 +360,14 @@
             '<p>', escapeHtml(footer.note || BRAND.tagline || ""), '</p>',
             '<div class="footer-socials">', socials, '</div>',
           '</div>',
-          '<div class="footer-nav-column"><span>KEŞFEDİN</span><a href="#anasayfa">Ana sayfa</a><a href="#hakkimizda">Hakkımızda</a><a href="#hizmetler">Hizmetlerimiz</a><a href="#yorumlar">Müşteri yorumları</a><a href="#iletisim">İletişim</a></div>',
-          '<div class="footer-contact-column"><span>BİZE ULAŞIN</span>',
-            '<p>', escapeHtml(CONTACT.address || "Firma adresi eklenecek"), '</p>',
-            phone ? '<a href="' + escapeHtml(phone) + '">' + escapeHtml(CONTACT.phoneDisplay || CONTACT.phone) + '</a>' : '<small>Telefon bilgisi eklenecek</small>',
-            CONTACT.email ? '<a href="mailto:' + escapeHtml(CONTACT.email) + '">' + escapeHtml(CONTACT.email) + '</a>' : '<small>E-posta bilgisi eklenecek</small>',
-          '</div>',
+          '<div class="footer-nav-column"><span>KEŞFEDİN</span><a href="#anasayfa">Ana sayfa</a><a href="#hakkimizda">Hakkımızda</a><a href="#hizmetler">Hizmetlerimiz</a>',
+            (hasTestimonials ? '<a href="#yorumlar">Müşteri yorumları</a>' : ''),
+            '<a href="#iletisim">İletişim</a></div>',
+          footerContact ? '<div class="footer-contact-column"><span>BİZE ULAŞIN</span>' + footerContact + '</div>' : '',
         '</div>',
         '<div class="footer-brand-statement" aria-hidden="true"><span>' + escapeHtml(BRAND.name || "EVARNİVA") + '</span><i></i></div>',
         '<div class="footer-bottom">',
           '<span>© ', new Date().getFullYear(), ' ', escapeHtml(footer.copyrightName || BRAND.name || "EVARNİVA"), '. Tüm hakları saklıdır.</span>',
-          CONFIG.demo ? '<span class="demo-badge">DEMO TASARIMI · ÖRNEK İÇERİK</span>' : "",
           '<span>', escapeHtml(footer.creditText || "WebÇizim tarafından tasarlanmıştır."), '</span>',
         '</div>',
       '</div></footer>'
@@ -386,6 +400,9 @@
     document.addEventListener("click", event => {
       if (!nav.contains(event.target) && !toggle.contains(event.target)) close();
     });
+    window.addEventListener("resize", () => {
+      if (window.matchMedia && window.matchMedia("(min-width: 851px)").matches) close();
+    }, { passive: true });
   }
 
   function bindHeroSlider() {
@@ -403,6 +420,7 @@
     let timer = null;
     const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+    let touchStart = null;
     const show = index => {
       current = (index + slides.length) % slides.length;
       const slide = slides[current];
@@ -434,6 +452,21 @@
     }));
     $("[data-hero-prev]")?.addEventListener("click", () => { show(current - 1); start(); });
     $("[data-hero-next]")?.addEventListener("click", () => { show(current + 1); start(); });
+    hero.addEventListener("pointerdown", event => {
+      if (event.pointerType !== "touch") return;
+      touchStart = { x: event.clientX, y: event.clientY, time: Date.now() };
+    }, { passive: true });
+    hero.addEventListener("pointerup", event => {
+      if (!touchStart || event.pointerType !== "touch") return;
+      const deltaX = event.clientX - touchStart.x;
+      const deltaY = event.clientY - touchStart.y;
+      if (Date.now() - touchStart.time < 900 && Math.abs(deltaX) > 45 && Math.abs(deltaX) > Math.abs(deltaY) * 1.2) {
+        show(current + (deltaX < 0 ? 1 : -1));
+        start();
+      }
+      touchStart = null;
+    }, { passive: true });
+    hero.addEventListener("pointercancel", () => { touchStart = null; }, { passive: true });
     hero.addEventListener("mouseenter", stop);
     hero.addEventListener("mouseleave", start);
     hero.addEventListener("focusin", stop);
@@ -590,31 +623,40 @@
     const button = $(".form-submit", form);
     const key = String(FORM.web3formsAccessKey || "").trim();
     const keyMissing = !key || key === "YOUR_WEB3FORMS_ACCESS_KEY";
-
     const showStatus = (message, type) => {
       if (!status) return;
       status.textContent = message;
       status.classList.remove("is-success", "is-error", "is-info");
       status.classList.add(type || "is-info");
     };
-
-    if (keyMissing) {
-      showStatus("Demo formu hazır. Gönderimi etkinleştirmek için config.js dosyasına Web3Forms Access Key ekleyin.", "is-info");
-    } else {
-      showStatus("Form güvenli bağlantı üzerinden iletilir.", "is-info");
-    }
-
+    showStatus(keyMissing ? "Formu etkinleştirmek için config.js içindeki Web3Forms Access Key alanını yapılandırın." : "Form üzerinden bize güvenle mesaj gönderebilirsiniz.", "is-info");
+    const nameField = form.elements.name;
+    const phoneField = form.elements.phone;
+    const emailField = form.elements.email;
+    const messageField = form.elements.message;
+    const validate = () => {
+      if (nameField) nameField.setCustomValidity(nameField.value.trim().length < 2 ? "Lütfen adınızı ve soyadınızı girin." : "");
+      if (phoneField) {
+        const digits = phoneField.value.replace(/\D/g, "");
+        phoneField.setCustomValidity(digits.length < 10 || digits.length > 15 ? "Lütfen geçerli bir telefon numarası girin." : "");
+      }
+      if (emailField) {
+        const email = emailField.value.trim();
+        emailField.setCustomValidity(email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ? "Lütfen geçerli bir e-posta adresi girin." : "");
+      }
+      if (messageField) messageField.setCustomValidity(messageField.value.trim().length < 10 ? "Mesajınız en az 10 karakter olmalıdır." : "");
+      const valid = form.reportValidity();
+      if (!valid) showStatus("Lütfen zorunlu alanları kontrol edip tekrar deneyin.", "is-error");
+      return valid;
+    };
+    form.addEventListener("input", event => {
+      if (event.target && typeof event.target.setCustomValidity === "function") event.target.setCustomValidity("");
+    });
     form.addEventListener("submit", async event => {
       event.preventDefault();
-      if (!form.reportValidity()) return;
-
-      if (keyMissing) {
-        showStatus("Web3Forms henüz etkinleştirilmedi. config.js içindeki form.web3formsAccessKey alanına müşteri anahtarını ekleyin.", "is-error");
-        return;
-      }
-
+      if (!validate()) return;
+      if (keyMissing) { showStatus("Web3Forms anahtarı yapılandırılmadığı için mesaj gönderilemedi.", "is-error"); return; }
       if (form.elements.botcheck && form.elements.botcheck.value.trim()) return;
-
       const originalLabel = button ? button.innerHTML : "";
       if (button) {
         button.disabled = true;
@@ -622,32 +664,25 @@
         button.innerHTML = '<span>Gönderiliyor</span><i class="loading-spinner" aria-hidden="true"></i>';
       }
       showStatus("Mesajınız iletiliyor, lütfen bekleyin…", "is-info");
-
-      const data = new FormData(form);
-      const payload = Object.fromEntries(data.entries());
+      const payload = Object.fromEntries(new FormData(form).entries());
+      payload.name = String(payload.name || "").trim();
+      payload.phone = String(payload.phone || "").trim();
+      payload.email = String(payload.email || "").trim();
+      payload.message = String(payload.message || "").trim();
       payload.access_key = key;
       payload.subject = (FORM.subjectPrefix || "Web sitesi iletişim talebi") + " — " + (BRAND.name || "Gayrimenkul");
       payload.from_name = BRAND.name || "Gayrimenkul web sitesi";
       if (payload.email) payload.replyto = payload.email;
-
       try {
         const response = await fetch("https://api.web3forms.com/submit", {
           method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            "Accept": "application/json"
-          },
+          headers: { "Content-Type": "application/json", "Accept": "application/json" },
           body: JSON.stringify(payload)
         });
         let result = {};
-        try {
-          result = await response.json();
-        } catch (_) {
-          throw new Error("Sunucudan okunabilir bir yanıt alınamadı.");
-        }
-        if (!response.ok || !result.success) {
-          throw new Error(result.message || "Form gönderilemedi.");
-        }
+        try { result = await response.json(); }
+        catch (_) { throw new Error("Sunucudan okunabilir bir yanıt alınamadı."); }
+        if (!response.ok || !result.success) throw new Error(result.message || "Form gönderilemedi.");
         form.reset();
         showStatus(FORM.successMessage || "Mesajınız bize ulaştı. İlginiz için teşekkür ederiz.", "is-success");
       } catch (error) {
