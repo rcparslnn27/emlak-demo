@@ -24,7 +24,7 @@ Bu bir tanıtım sitesidir. İlan listesi, ilan detayları, portföy yönetimi, 
 - services: hizmet kartlarının başlıkları, kısa açıklamaları ve görselleri
 - testimonials: gerçek ve izin alınmış müşteri yorumları
 - stats: müşterinin doğrulanmış rakamları; demo değerlerini mutlaka değiştirin
-- contact: telefon, telefon görünümü, WhatsApp, e-posta, adres, saatler ve sosyal medya hesapları
+- contact: telefon, telefon görünümü, WhatsApp, e-posta, adres, saatler, sosyal medya hesapları ve KVKK aydınlatma metni bağlantısı
 - form.web3formsAccessKey: ilgili müşterinin Web3Forms Access Key değeri
 - form.subjectPrefix: forma gönderilecek e-postanın konu ön eki
 - footer: alt bilgi metni, telif adı ve WebÇizim imzası
@@ -41,8 +41,8 @@ Web3Forms Access Key, statik sitelerde istemci tarafında kullanılmak üzere ta
 
 ## Demo içeriği uyarısı
 - demo: true iken footer'da demo rozeti görünür.
-- Müşteri yorumları örnektir. Gerçek yorumlar ve izinler olmadan yayınlamayın.
-- İstatistik rakamları örnektir. Gerçek, doğrulanmış değerlerle değiştirin.
+- Müşteri yorumları örnektir. Gerçek yorumlar ve izinler olmadan yayınlamayın; demo: false yaptığınızda örnek uyarısı gizlenir.
+- İstatistik rakamları örnektir. Gerçek, doğrulanmış değerlerle değiştirin; örnek veri notları demo: false olduğunda gizlenir.
 - Telefon, e-posta, adres ve sosyal medya bağlantıları boş/örnek ayarlıdır.
 - Form anahtarı YOUR_WEB3FORMS_ACCESS_KEY olarak kaldığı sürece form gönderimi başlamaz.
 - KVKK/aydınlatma metni ve açık rıza gereksinimleri, müşterinin gerçek veri işleme faaliyetlerine göre ayrıca hukukî kontrolden geçirilmelidir.
