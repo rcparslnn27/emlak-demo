@@ -92,8 +92,7 @@
     return [
       '<a class="brand' + (light ? ' brand-light' : '') + '" href="#anasayfa" aria-label="' + name + ' ana sayfa">',
         '<span class="brand-symbol" aria-hidden="true">',
-          '<svg viewBox="0 0 52 52" role="presentation" focusable="false"><path d="M35.5 8.5H15.2c-2.8 0-4.7 1.9-4.7 4.7v25.6c0 2.8 1.9 4.7 4.7 4.7h20.3M13 19.5h21M13 32.5h21" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/><path d="M39 8.5v35" fill="none" stroke="currentColor" stroke-width="1" opacity=".38"/></svg>',
-          '<span>' + letter + '</span>',
+          '<span class="brand-initial">' + letter + '</span>',
         '</span>',
         '<span class="brand-copy"><strong>' + name + '</strong><small>GAYRİMENKUL</small></span>',
       '</a>'
@@ -145,7 +144,7 @@
             '</div>',
           '</div>',
           '<div class="hero-bottom">',
-            '<div class="hero-caption"><span>EVARNİVA GAYRİMENKUL</span><i></i><span>YAŞAMINIZA DEĞER KATAR</span></div>',
+            '<div class="hero-caption"><span>' + escapeHtml(BRAND.name || "GAYRİMENKUL") + '</span><i></i><span>' + escapeHtml(BRAND.descriptor || "GAYRİMENKUL DANIŞMANLIĞI") + '</span></div>',
             '<div class="hero-slider-controls">',
               '<span class="hero-count"><b data-hero-current>01</b><i></i><span>', String(slides.length).padStart(2, "0"), '</span></span>',
               '<div class="hero-dots" role="group" aria-label="Tanıtım görselini seçin">',
@@ -156,7 +155,7 @@
           '</div>',
         '</div>',
         '<a class="hero-scroll" href="#bilgi-seridi"><span>AŞAĞI KEŞFEDİN</span><i></i></a>',
-        '<span class="hero-watermark" aria-hidden="true">E</span>',
+        '<span class="hero-watermark" aria-hidden="true">' + escapeHtml(BRAND.logoLetter || "E") + '</span>',
       '</section>'
     ].join("");
   }
@@ -326,6 +325,7 @@
   }
 
   function renderFooter() {
+    const phone = telUrl(CONTACT.phone);
     const socials = [
       ["Instagram", CONTACT.instagram],
       ["Facebook", CONTACT.facebook],
@@ -346,11 +346,11 @@
           '<div class="footer-nav-column"><span>KEŞFEDİN</span><a href="#anasayfa">Ana sayfa</a><a href="#hakkimizda">Hakkımızda</a><a href="#hizmetler">Hizmetlerimiz</a><a href="#yorumlar">Müşteri yorumları</a><a href="#iletisim">İletişim</a></div>',
           '<div class="footer-contact-column"><span>BİZE ULAŞIN</span>',
             '<p>', escapeHtml(CONTACT.address || "Firma adresi eklenecek"), '</p>',
-            CONTACT.phone ? '<a href="' + escapeHtml(telUrl(CONTACT.phone)) + '">' + escapeHtml(CONTACT.phoneDisplay || CONTACT.phone) + '</a>' : '<small>Telefon bilgisi eklenecek</small>',
+            phone ? '<a href="' + escapeHtml(phone) + '">' + escapeHtml(CONTACT.phoneDisplay || CONTACT.phone) + '</a>' : '<small>Telefon bilgisi eklenecek</small>',
             CONTACT.email ? '<a href="mailto:' + escapeHtml(CONTACT.email) + '">' + escapeHtml(CONTACT.email) + '</a>' : '<small>E-posta bilgisi eklenecek</small>',
           '</div>',
         '</div>',
-        '<div class="footer-brand-statement" aria-hidden="true"><span>EVARNİVA</span><i></i></div>',
+        '<div class="footer-brand-statement" aria-hidden="true"><span>' + escapeHtml(BRAND.name || "EVARNİVA") + '</span><i></i></div>',
         '<div class="footer-bottom">',
           '<span>© ', new Date().getFullYear(), ' ', escapeHtml(footer.copyrightName || BRAND.name || "EVARNİVA"), '. Tüm hakları saklıdır.</span>',
           CONFIG.demo ? '<span class="demo-badge">DEMO TASARIMI · ÖRNEK İÇERİK</span>' : "",
