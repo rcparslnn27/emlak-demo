@@ -11,7 +11,7 @@
 6. Yatay kaydırılabilir müşteri yorumları
 7. Doğrulanmış veriler için animasyonlu istatistik sayaçları
 8. Cam efekti Web3Forms iletişim alanı
-9. Sosyal medya bağlantıları ve WebÇizim imzalı footer
+9. Ayrı ikon kartlarıyla Instagram, Facebook ve LinkedIn sosyal medya alanı ile WebÇizim imzalı footer
 
 ## Bilerek bulunmayan özellikler
 Bu bir tanıtım sitesidir. İlan listesi, ilan detayları, portföy yönetimi, arama/filtreleme, kullanıcı girişi, admin paneli, veritabanı veya ilan ekleme/düzenleme ekranı yoktur.
@@ -24,7 +24,7 @@ Bu bir tanıtım sitesidir. İlan listesi, ilan detayları, portföy yönetimi, 
 - services: hizmet kartlarının başlıkları, kısa açıklamaları ve görselleri
 - testimonials: mevcut DEMO yorumlarını gerçek ve izin alınmış yorumlarla değiştirin; dizi boşsa bölüm gizlenir
 - stats: mevcut DEMO rakamlarını doğrulanmış verilerle değiştirin; dizi boşsa bölüm gizlenir
-- contact: telefon, telefon görünümü, WhatsApp, e-posta, adres, saatler, sosyal medya hesapları ve KVKK aydınlatma metni bağlantısı; mevcut iletişim değerleri DEMO amaçlıdır
+- contact: telefon, telefon görünümü, WhatsApp, e-posta, adres, saatler, Instagram/Facebook/LinkedIn profil URL'leri ve KVKK aydınlatma metni bağlantısı
 - form.web3formsAccessKey: ilgili müşterinin Web3Forms Access Key değeri
 - form.subjectPrefix: forma gönderilecek e-postanın konu ön eki
 - footer: alt bilgi metni, telif adı ve WebÇizim imzası
