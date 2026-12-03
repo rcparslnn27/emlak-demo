@@ -30,7 +30,7 @@ window.SITE_CONFIG = {
         alt: "Şehir merkezinde modern ticari yapı"
       }
     ],
-    aboutTitle: "İlanın başından <em>anahtar teslimine</em> kadar.",
+    aboutTitle: "İlk görüşmeden <em>anahtar teslimine</em> kadar.",
     aboutText: "Sabır Emlak, Nizip'teki ofisinden Gaziantep genelinde konut, iş yeri ve arsa süreçlerinde danışmanlık sunan bir emlak ofisi yaklaşımıyla tasarlandı. İhtiyacı dinler, gayrimenkulü yerinde görür, fiyatı ve koşulları açıkça konuşuruz.",
     aboutImage: "https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=1200&q=85",
     aboutImageAlt: "Modern, ferah bir konut salonu",
