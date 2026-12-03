@@ -119,7 +119,7 @@ window.SITE_CONFIG = {
     { value: 12, suffix: "+", label: "Yıllık deneyim", note: "Örnek demo verisi" },
     { value: 250, suffix: "+", label: "Mutlu müşteri", note: "Örnek demo verisi" },
     { value: 500, suffix: "+", label: "Tamamlanan işlem", note: "Örnek demo verisi" },
-    { value: 15, suffix: "+", label: "Hizmet yılı / bölge", note: "Örnek demo verisi" }
+    { value: 15, suffix: "+", label: "Hizmet bölgesi", note: "Örnek demo verisi" }
   ],
 
   contact: {
