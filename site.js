@@ -253,6 +253,7 @@
               ].join("");
             }).join(""),
           '</div></div>',
+          CONFIG.demo ? '<p class="demo-disclaimer">Bu yorumlar tasarım önizlemesi için hazırlanmış örnek metinlerdir; gerçek müşteri değerlendirmesi değildir.</p>' : '',
         '</div>',
       '</section>'
     ].join("");
@@ -262,7 +263,7 @@
     const stats = Array.isArray(CONFIG.stats) ? CONFIG.stats.filter(item => item && item.value !== null && item.value !== undefined && String(item.value).trim() !== "" && Number.isFinite(Number(item.value)) && String(item.label || "").trim()) : [];
     if (!stats.length) return "";
     return [
-      '<section class="stats-section" aria-label="Marka istatistikleri"><div class="stats-backdrop"></div><div class="container stats-content">',
+      '<section class="stats-section" aria-label="' + (CONFIG.demo ? 'Demo amaçlı örnek marka istatistikleri' : 'Marka istatistikleri') + '"><div class="stats-backdrop"></div><div class="container stats-content">',
         '<div class="stats-heading reveal"><p class="eyebrow eyebrow-gold">BİRLİKTE BÜYÜYEN HİKÂYELER</p><h2>Her rakamın ardında <em>bir hikâye.</em></h2></div>',
         '<div class="stats-grid">',
           stats.map((item, index) => [
@@ -273,6 +274,7 @@
             '</article>'
           ].join("")).join(""),
         '</div>',
+        (CONFIG.demo ? '<p class="demo-disclaimer stats-demo-note">Gösterim amaçlı örnek rakamlardır; gerçek işletme performansını temsil etmez.</p>' : ''),
       '</div></section>'
     ].join("");
   }
@@ -292,9 +294,9 @@
     const emailHref = email && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ? "mailto:" + email : "";
     const services = Array.isArray(CONFIG.services) ? CONFIG.services : [];
     const details = [
-      contactLine("TELEFON", phone ? (CONTACT.phoneDisplay || CONTACT.phone) : "", phone),
-      contactLine("WHATSAPP", whatsapp ? (CONTACT.whatsappDisplay || "WhatsApp üzerinden yazın") : "", whatsapp),
-      contactLine("E-POSTA", emailHref ? (CONTACT.emailDisplay || email) : "", emailHref),
+      contactLine("TELEFON", CONTACT.phoneDisplay || (phone ? CONTACT.phone : ""), phone),
+      contactLine("WHATSAPP", CONTACT.whatsappDisplay || (whatsapp ? "WhatsApp üzerinden yazın" : ""), whatsapp),
+      contactLine("E-POSTA", CONTACT.emailDisplay || (emailHref ? email : ""), emailHref),
       contactLine("OFİS", CONTACT.address, "")
     ].filter(Boolean).join("");
     const hours = String(CONTACT.hours || "").trim();
@@ -307,6 +309,7 @@
           '<div class="contact-layout">',
             '<div class="contact-info reveal">',
               '<p class="contact-lead">Aklınızdaki soruları, beklentilerinizi ve hayallerinizi bizimle paylaşın. Size ulaşmanın en kolay yolunu seçin.</p>',
+              (CONFIG.demo ? '<p class="contact-demo-note">İletişim bilgileri tasarım önizlemesi için örnek olarak gösterilmektedir.</p>' : ''),
               details ? '<div class="contact-details">' + details + '</div>' : '',
               hours ? '<div class="contact-hours"><span class="hours-dot"></span><div><small>ÇALIŞMA SAATLERİ</small><strong>' + escapeHtml(hours) + '</strong></div></div>' : '',
             '</div>',
@@ -344,13 +347,16 @@
       ["Instagram", CONTACT.instagram], ["Facebook", CONTACT.facebook], ["LinkedIn", CONTACT.linkedin]
     ].map(([label, value]) => {
       const url = safeWebUrl(value);
-      return url ? '<a href="' + escapeHtml(url) + '" target="_blank" rel="noopener noreferrer">' + label + ' ↗</a>' : "";
+      if (url) return '<a href="' + escapeHtml(url) + '" target="_blank" rel="noopener noreferrer">' + label + ' ↗</a>';
+      return CONFIG.demo ? '<span class="social-preview">' + label + ' · Demo</span>' : "";
     }).filter(Boolean).join("");
     const footer = CONFIG.footer || {};
     const footerContact = [
       CONTACT.address ? '<p>' + escapeHtml(CONTACT.address) + '</p>' : "",
-      phone ? '<a href="' + escapeHtml(phone) + '">' + escapeHtml(CONTACT.phoneDisplay || CONTACT.phone) + '</a>' : "",
-      emailHref ? '<a href="' + escapeHtml(emailHref) + '">' + escapeHtml(CONTACT.emailDisplay || email) + '</a>' : ""
+      phone ? '<a href="' + escapeHtml(phone) + '">' + escapeHtml(CONTACT.phoneDisplay || CONTACT.phone) + '</a>' :
+        (CONTACT.phoneDisplay ? '<p>Telefon: ' + escapeHtml(CONTACT.phoneDisplay) + '</p>' : ""),
+      emailHref ? '<a href="' + escapeHtml(emailHref) + '">' + escapeHtml(CONTACT.emailDisplay || email) + '</a>' :
+        (CONTACT.emailDisplay ? '<p>E-posta: ' + escapeHtml(CONTACT.emailDisplay) + '</p>' : "")
     ].filter(Boolean).join("");
     return [
       '<footer class="site-footer"><div class="footer-top-glow" aria-hidden="true"></div><div class="container">',
@@ -368,6 +374,7 @@
         '<div class="footer-brand-statement" aria-hidden="true"><span>' + escapeHtml(BRAND.name || "EVARNİVA") + '</span><i></i></div>',
         '<div class="footer-bottom">',
           '<span>© ', new Date().getFullYear(), ' ', escapeHtml(footer.copyrightName || BRAND.name || "EVARNİVA"), '. Tüm hakları saklıdır.</span>',
+          CONFIG.demo ? '<span class="demo-badge">DEMO ÖNİZLEMESİ · ÖRNEK İÇERİK</span>' : "",
           '<span>', escapeHtml(footer.creditText || "WebÇizim tarafından tasarlanmıştır."), '</span>',
         '</div>',
       '</div></footer>'
