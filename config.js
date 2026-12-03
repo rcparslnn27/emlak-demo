@@ -52,9 +52,13 @@ window.SITE_CONFIG = {
     navy: "#101B32",
     navySoft: "#1B2B49",
     navyLight: "#263653",
+    navyDeep: "#0D172B",
     gold: "#D6BC8C",
     goldLight: "#E9D8B7",
+    goldDeep: "#A98754",
     cream: "#F5F1E8",
+    creamSoft: "#F6F2E9",
+    textSoft: "#3E4A5D",
     white: "#FFFEFA",
     text: "#18243A",
     muted: "#737B88"
