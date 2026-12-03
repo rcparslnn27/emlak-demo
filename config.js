@@ -136,7 +136,8 @@ window.SITE_CONFIG = {
     hours: "Çalışma saatleri eklenecek",
     instagram: "",
     facebook: "",
-    linkedin: ""
+    linkedin: "",
+    privacyUrl: ""
   },
 
   form: {
