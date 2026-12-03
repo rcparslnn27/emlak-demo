@@ -22,9 +22,9 @@ Bu bir tanıtım sitesidir. İlan listesi, ilan detayları, portföy yönetimi, 
 - theme: lacivert, altın ve açık zemin renkleri (HEX)
 - trustItems: hero altındaki üç bilgi başlığı
 - services: hizmet kartlarının başlıkları, kısa açıklamaları ve görselleri
-- testimonials: gerçek ve izin alınmış müşteri yorumları; boş bırakılırsa yorum bölümü gösterilmez
-- stats: doğrulanmış rakamlar; boş bırakılırsa istatistik bölümü gösterilmez
-- contact: telefon, telefon görünümü, WhatsApp, e-posta, adres, saatler, sosyal medya hesapları ve KVKK aydınlatma metni bağlantısı; boş alanlar gösterilmez
+- testimonials: mevcut DEMO yorumlarını gerçek ve izin alınmış yorumlarla değiştirin; dizi boşsa bölüm gizlenir
+- stats: mevcut DEMO rakamlarını doğrulanmış verilerle değiştirin; dizi boşsa bölüm gizlenir
+- contact: telefon, telefon görünümü, WhatsApp, e-posta, adres, saatler, sosyal medya hesapları ve KVKK aydınlatma metni bağlantısı; mevcut iletişim değerleri DEMO amaçlıdır
 - form.web3formsAccessKey: ilgili müşterinin Web3Forms Access Key değeri
 - form.subjectPrefix: forma gönderilecek e-postanın konu ön eki
 - footer: alt bilgi metni, telif adı ve WebÇizim imzası
@@ -39,10 +39,15 @@ Bu bir tanıtım sitesidir. İlan listesi, ilan detayları, portföy yönetimi, 
 
 Web3Forms Access Key, statik sitelerde istemci tarafında kullanılmak üzere tasarlanmıştır ve gizli sunucu parolası değildir. Anahtarın gönderi kabulünü kötüye kullanım ve spam açısından izleyin. Resmî belgeler: https://docs.web3forms.com/getting-started/api-reference ve https://docs.web3forms.com/how-to-guides/html-and-javascript
 
+## Demo önizlemesi ve gerçek müşteri yayını
+- `demo: true` iken yorumlar, sayaçlar, iletişim bilgileri ve sosyal medya etiketleri tasarım önizlemesi için görünür; gerçek bilgi gibi değerlendirilmemelidir.
+- Müşteriye özel yayın öncesinde tüm DEMO içeriklerini gerçek ve onaylanmış bilgilerle değiştirin, ardından `demo: false` yapın.
+- Örnek telefon ve WhatsApp bilgileri tıklanabilir bağlantı değildir; yanlışlıkla gerçek kişilere yönlendirme yapmaz.
+
 ## Gerçek içerik yapılandırması
-- Müşteri yorumları yalnızca gerçek içerik ve yayın izni sağlandığında testimonials alanına eklenmelidir.
-- İstatistikler yalnızca doğrulanmış değerlerle stats alanına eklenmelidir.
-- Yapılandırılmamış iletişim alanları kullanıcıya placeholder olarak gösterilmez.
+- Demo yorumlarını yalnızca gerçek içerik ve yayın izni sağlandığında gerçek yorumlarla değiştirin.
+- Demo istatistiklerini müşterinin doğrulanmış değerleriyle değiştirin.
+- Yapılandırılmamış iletişim alanları kullanıcıya placeholder olarak gösterilmez; demo modunda örnek metinler kullanılır.
 - Form anahtarı yapılandırılmamışsa gönderim başlamaz ve kullanıcıya açıklayıcı durum mesajı gösterilir.
 - KVKK/aydınlatma metni ve açık rıza gereksinimleri, müşterinin gerçek veri işleme faaliyetlerine göre ayrıca hukukî kontrolden geçirilmelidir.
 
