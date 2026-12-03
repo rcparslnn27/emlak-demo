@@ -323,11 +323,13 @@
   }
 
   function bindReveals() {
-    const items = $$(".reveal");
-    if (!("IntersectionObserver" in window)) {
+    const items = $(".reveal");
+    const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!("IntersectionObserver" in window) || reduceMotion) {
       items.forEach(item => item.classList.add("is-visible"));
       return;
     }
+    document.documentElement.classList.add("motion-ready");
     const observer = new IntersectionObserver(entries => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
