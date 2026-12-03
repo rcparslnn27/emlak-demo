@@ -128,10 +128,10 @@ window.SITE_CONFIG = {
 
   contact: {
     phone: "",
-    phoneDisplay: "Firma telefonunu ekleyin",
+    phoneDisplay: "",
     whatsapp: "",
     email: "",
-    emailDisplay: "Firma e-posta adresini ekleyin",
+    emailDisplay: "",
     address: "Firma adresi eklenecek",
     hours: "Çalışma saatleri eklenecek",
     instagram: "",
