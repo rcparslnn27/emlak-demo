@@ -55,9 +55,13 @@
       navy: "--navy",
       navySoft: "--navy-soft",
       navyLight: "--navy-light",
+      navyDeep: "--navy-deep",
       gold: "--gold",
       goldLight: "--gold-light",
+      goldDeep: "--gold-deep",
       cream: "--cream",
+      creamSoft: "--cream-soft",
+      textSoft: "--text-soft",
       white: "--white",
       text: "--text",
       muted: "--muted"
