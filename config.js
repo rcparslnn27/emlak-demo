@@ -1,77 +1,97 @@
-/* WEBÇİZİM — müşteri bazlı kurumsal emlak sitesi ayarları */
+/* WEBÇİZİM — Sabır Emlak tanıtım sitesi demo ayarları.
+   Gerçek müşteriye uyarlarken bu dosyadaki örnek iletişim bilgilerini güncelleyin. */
 window.SITE_CONFIG = {
   demo: true,
   brand: {
-    name: "MİRA GAYRİMENKUL",
-    shortName: "MİRA",
-    descriptor: "ESENLER · GAYRİMENKUL DANIŞMANLIĞI",
-    logoText: "M",
-    heroKicker: "İSTANBUL · ESENLER",
-    heroTitle: "Doğru karar, <em>doğru bölgeyi</em> tanımakla başlar.",
-    heroText: "Esenler ve çevresinde konut, ticari gayrimenkul ve yatırım süreçlerine yerel bilgiyle yaklaşan danışmanlık.",
-    heroImage: "https://images.unsplash.com/photo-1518005020951-eccb494ad742?auto=format&fit=crop&w=2200&q=88",
-    aboutTitle: "Bölgeyi tanır, <em>ihtiyacınızı dinleriz.</em>",
-    aboutText: "Gayrimenkul kararlarının yalnızca bir adres seçmekten ibaret olmadığını biliyoruz. Mahallelerin yapısını, ulaşım bağlantılarını, ticari hareketliliğini ve dönüşüm dinamiklerini birlikte değerlendirerek size anlaşılır bir yol haritası sunuyoruz."
+    name: "SABIR EMLAK",
+    shortName: "SABIR",
+    descriptor: "NİZİP'TEN GAZİANTEP GENELİNE",
+    logoText: "S",
+    heroSlides: [
+      {
+        eyebrow: "SABIR EMLAK · GAZİANTEP",
+        title: "Satılık evi <em>kapısında</em> görün.",
+        text: "Nizip'teki ofisten Gaziantep geneline bakıyoruz. Fiyatı ve tapuyu, yeri birlikte gördükten sonra konuşuyoruz.",
+        image: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=2200&q=88",
+        alt: "Modern mimarili müstakil ev ve bahçe"
+      },
+      {
+        eyebrow: "KONUT · KİRALAMA",
+        title: "Kiralık daireyi <em>gezmeden</em> tutmayın.",
+        text: "Kira, aidat, çevre ve teslim koşullarını birlikte değerlendirin. Kararınızı yalnızca fotoğrafa bakarak vermeyin.",
+        image: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=2200&q=88",
+        alt: "Aydınlık ve modern bir evin iç mekânı"
+      },
+      {
+        eyebrow: "ARSA · TİCARİ GAYRİMENKUL",
+        title: "Arsa ve iş yerinde <em>detayları</em> birlikte inceleyin.",
+        text: "Tapu, imar, kullanım amacı ve konum… Gayrimenkul kararında önemli olan her başlığı açıkça konuşalım.",
+        image: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=2200&q=88",
+        alt: "Şehir merkezinde modern ticari yapı"
+      }
+    ],
+    aboutTitle: "İlanın başından <em>anahtar teslimine</em> kadar.",
+    aboutText: "Sabır Emlak, Nizip'teki ofisinden Gaziantep genelinde konut, iş yeri ve arsa süreçlerinde danışmanlık sunan bir emlak ofisi yaklaşımıyla tasarlandı. İhtiyacı dinler, gayrimenkulü yerinde görür, fiyatı ve koşulları açıkça konuşuruz.",
+    aboutImage: "https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=1200&q=85",
+    aboutImageAlt: "Modern, ferah bir konut salonu",
+    secondaryImage: "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1000&q=85",
+    secondaryImageAlt: "Modern konut mimarisi"
   },
   theme: {
-    ink: "#18231f",
-    inkSoft: "#26352f",
-    paper: "#f4f1e9",
-    paperLight: "#fbfaf6",
-    accent: "#b58a5a",
-    muted: "#777a70"
-  },
-  form: {
-    /* Müşteri tesliminde ilgili işletmenin Web3Forms Access Key değeri girilir. */
-    web3formsAccessKey: ""
+    ink: "#17343a",
+    inkSoft: "#254950",
+    paper: "#f5f1e9",
+    paperLight: "#fffdf8",
+    accent: "#c77d50",
+    accentSoft: "#e2b38d",
+    muted: "#777e79"
   },
   contact: {
-    /* Aşağıdaki iletişim bilgileri yalnızca demo örneğidir. */
-    phone: "+90 212 000 00 00",
-    whatsapp: "902120000000",
-    email: "merhaba@mira-gayrimenkul.example",
-    address: "Esenler Merkez, Esenler / İstanbul",
-    mapQuery: "Esenler Merkez, Esenler, İstanbul",
-    hours: "Pazartesi – Cumartesi · 09.00 – 18.00",
+    /* DEMO: Telefon, e-posta ve adres gerçek işletme bilgileriyle değiştirilmelidir. */
+    phone: "",
+    phoneDisplay: "+90 5XX XXX XX XX",
+    whatsapp: "",
+    email: "info@ornekfirma.com",
+    address: "Nizip / Gaziantep",
+    mapQuery: "Nizip, Gaziantep, Türkiye",
+    hours: "Hafta içi ve Cumartesi · 09.00 – 18.00",
     instagram: "",
     facebook: ""
   },
-  areas: [
+  services: [
     {
       number: "01",
-      name: "Esenler Merkez & Nine Hatun",
-      note: "Merkezi yaşam · Konut · Cadde ticareti",
-      description: "Merkezî konumu, hareketli cadde dokusu ve farklı konut tipleriyle öne çıkan bölgede; daire, aile konutu ve cadde üzeri ticari alan ihtiyaçlarını birlikte değerlendiriyoruz.",
-      expertise: "Mahalle ölçeğinde konum, ulaşım bağlantıları, bina özellikleri ve günlük ticari hareketlilik odağında danışmanlık.",
-      image: "https://images.unsplash.com/photo-1449824913935-59a10b8d2000?auto=format&fit=crop&w=1400&q=85"
+      title: "Konut alım ve satımı",
+      text: "Daire ve müstakil ev süreçlerinde ihtiyaçları, konumu ve taşınmazın özelliklerini birlikte değerlendiririz.",
+      image: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=85",
+      alt: "Modern konut iç mekânı"
     },
     {
       number: "02",
-      name: "Birlik & Kemer Mahallesi",
-      note: "Aile konutu · Apartman · Kiralama",
-      description: "Yerleşik mahalle dokusu ve farklı büyüklükteki konut seçenekleriyle; ailelerin satın alma ve kiralama kararlarına yönelik bölgesel bilgi sunuyoruz.",
-      expertise: "Bina yaşı, çevre olanakları, ulaşım ve konut ihtiyacını birlikte ele alan karşılaştırmalı değerlendirme.",
-      image: "https://images.unsplash.com/photo-1480714378408-67cf0d13bc1b?auto=format&fit=crop&w=1400&q=85"
+      title: "Kiralama danışmanlığı",
+      text: "Kira, depozito, aidat ve teslim koşullarını taraflarla açıkça konuşarak süreci planlarız.",
+      image: "https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=1200&q=85",
+      alt: "Aydınlık daire salonu"
     },
     {
       number: "03",
-      name: "Davutpaşa & Çevre İlçeler",
-      note: "Ticari alan · Ofis · Yatırım",
-      description: "İş ve ulaşım akslarına yakın çevrede konutun yanı sıra ofis, dükkân ve farklı ticari gayrimenkul ihtiyaçlarına odaklanıyoruz.",
-      expertise: "Kullanım amacı, erişilebilirlik, çevresel gelişim ve yatırım hedefleri üzerinden danışmanlık.",
-      image: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1400&q=85"
+      title: "Arsa ve arazi",
+      text: "Konum, tapu bilgileri, kullanım amacı ve imar konusunda dikkat edilmesi gereken başlıkları ele alırız.",
+      image: "https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1200&q=85",
+      alt: "Geniş doğal arazi manzarası"
+    },
+    {
+      number: "04",
+      title: "İş yeri ve ticari alan",
+      text: "Dükkan, ofis ve ticari alanlarda cepheyi, erişimi, kullanım biçimini ve beklentiyi birlikte inceleriz.",
+      image: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1200&q=85",
+      alt: "Modern ticari bina"
     }
   ],
-  services: [
-    { number: "01", title: "Satış danışmanlığı", detail: "Gayrimenkulünüzün konumunu ve özelliklerini değerlendirerek doğru satış sürecini planlarız." },
-    { number: "02", title: "Kiralama danışmanlığı", detail: "Mülk sahipleri ve kiracı adayları için ihtiyaçlara uygun, şeffaf bir süreç yürütürüz." },
-    { number: "03", title: "Yatırım danışmanlığı", detail: "Bölge, kullanım amacı ve yatırım hedeflerini birlikte değerlendirmenize yardımcı oluruz." },
-    { number: "04", title: "Ticari gayrimenkul", detail: "Dükkân, ofis ve iş yeri arayışlarında konum ve kullanım kriterlerini önceliklendiririz." },
-    { number: "05", title: "Kentsel dönüşüm süreci", detail: "Bina ve bölge dinamiklerini anlamanız için ihtiyaç duyduğunuz gayrimenkul danışmanlığını sunarız." }
-  ],
   values: [
-    { number: "01", title: "Yerel bilgi", text: "Mahalleleri yalnızca haritada değil, günlük yaşam ve kullanım ihtiyaçlarıyla birlikte ele alırız." },
-    { number: "02", title: "Şeffaf iletişim", text: "Sürecin her aşamasında açık, anlaşılır ve ulaşılabilir olmayı önemseriz." },
-    { number: "03", title: "İhtiyaca odaklılık", text: "Hazır çözümler yerine, kararınızı etkileyen öncelikleri birlikte netleştiririz." }
+    { number: "01", title: "Yerinde inceleme", text: "Gayrimenkulü mümkün olduğunca yerinde görür, detayları birlikte değerlendiririz." },
+    { number: "02", title: "Açık iletişim", text: "Fiyatı, koşulları ve bilinmesi gerekenleri anlaşılır biçimde konuşuruz." },
+    { number: "03", title: "Yerel yaklaşım", text: "Nizip merkezli çalışır, Gaziantep genelindeki ihtiyaçları dikkate alırız." },
+    { number: "04", title: "Süreç takibi", text: "İlk görüşmeden sonraki adımlara kadar iletişimi düzenli tutarız." }
   ]
 };
