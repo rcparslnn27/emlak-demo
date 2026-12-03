@@ -341,7 +341,7 @@
           '<div class="footer-nav-column"><span>KEŞFEDİN</span><a href="#anasayfa">Ana sayfa</a><a href="#hakkimizda">Hakkımızda</a><a href="#hizmetler">Hizmetlerimiz</a><a href="#yorumlar">Müşteri yorumları</a><a href="#iletisim">İletişim</a></div>',
           '<div class="footer-contact-column"><span>BİZE ULAŞIN</span>',
             '<p>', escapeHtml(CONTACT.address || "Firma adresi eklenecek"), '</p>',
-            CONTACT.phone ? '<a href="' + escapeHtml(phoneHref(CONTACT.phone)) + '">' + escapeHtml(CONTACT.phoneDisplay || CONTACT.phone) + '</a>' : '<small>Telefon bilgisi eklenecek</small>',
+            CONTACT.phone ? '<a href="' + escapeHtml(telUrl(CONTACT.phone)) + '">' + escapeHtml(CONTACT.phoneDisplay || CONTACT.phone) + '</a>' : '<small>Telefon bilgisi eklenecek</small>',
             CONTACT.email ? '<a href="mailto:' + escapeHtml(CONTACT.email) + '">' + escapeHtml(CONTACT.email) + '</a>' : '<small>E-posta bilgisi eklenecek</small>',
           '</div>',
         '</div>',
