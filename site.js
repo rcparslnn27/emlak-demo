@@ -134,6 +134,7 @@
             '<p class="hero-eyebrow"><span></span><b data-hero-eyebrow>', escapeHtml(first.eyebrow || "YENİ BİR BAŞLANGIÇ"), '</b></p>',
             '<h1 class="hero-title"><span data-hero-lead>', escapeHtml(first.titleLead || "Mutluluğunuzun"), '</span><em data-hero-accent>', escapeHtml(first.titleAccent || "yeni adresi."), '</em></h1>',
             '<p class="hero-description" data-hero-description>', escapeHtml(first.description || BRAND.tagline || ""), '</p>',
+            '<p class="hero-slogan">', escapeHtml(BRAND.tagline || ""), '</p>',
             '<div class="hero-actions">',
               '<a class="button button-gold" href="#hizmetler"><span>Hizmetlerimizi keşfedin</span><i aria-hidden="true">↘</i></a>',
               '<a class="hero-secondary-link" href="#iletisim">Hayalinizden bahsedin <span aria-hidden="true">↗</span></a>',
