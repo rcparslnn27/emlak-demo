@@ -146,7 +146,7 @@ window.SITE_CONFIG = {
       https://web3forms.com/ üzerinden müşteri adına anahtar oluşturun.
       Anahtarı buraya yazın. Anahtar, statik sitede istemci tarafında kullanılabilir.
     */
-    web3formsAccessKey: "YOUR_WEB3FORMS_ACCESS_KEY",
+    web3formsAccessKey: "7cb7be5d-e741-45ca-917a-0f67a70d7f1f",
     subjectPrefix: "Web sitesi iletişim talebi",
     successMessage: "Mesajınız bize ulaştı. İlginiz için teşekkür ederiz.",
     errorMessage: "Mesajınız şu anda gönderilemedi. Lütfen telefon veya e-posta ile bize ulaşın."
