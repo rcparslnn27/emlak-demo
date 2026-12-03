@@ -309,7 +309,7 @@
                 '</select></label>',
                 '<label class="field-label">Mesajınız<textarea name="message" rows="3" maxlength="1500" placeholder="Size nasıl yardımcı olabiliriz?"></textarea></label>',
                 '<label class="consent-field"><input type="checkbox" name="consent" value="onaylandi" required><span>İletişim talebime dönüş yapılması amacıyla bilgilerimin kullanılmasına ilişkin bilgilendirmeyi okudum.</span></label>',
-                '<input type="checkbox" name="botcheck" class="honeypot" tabindex="-1" autocomplete="off" aria-hidden="true">',
+                '<input type="text" name="botcheck" class="honeypot" tabindex="-1" autocomplete="off" aria-hidden="true">',
                 '<button class="button button-gold form-submit" type="submit"><span>Mesajı gönder</span><i aria-hidden="true">↗</i></button>',
                 '<p class="form-status" id="form-status" role="status" aria-live="polite">Demo formunu etkinleştirmek için config.js dosyasına Web3Forms Access Key ekleyin.</p>',
               '</form>',
@@ -608,7 +608,7 @@
         return;
       }
 
-      if (form.elements.botcheck && form.elements.botcheck.checked) return;
+      if (form.elements.botcheck && form.elements.botcheck.value.trim()) return;
 
       const originalLabel = button ? button.innerHTML : "";
       if (button) {
@@ -621,7 +621,6 @@
       const data = new FormData(form);
       const payload = Object.fromEntries(data.entries());
       delete payload.consent;
-      delete payload.botcheck;
       payload.access_key = key;
       payload.subject = (FORM.subjectPrefix || "Web sitesi iletişim talebi") + " — " + (BRAND.name || "Gayrimenkul");
       payload.from_name = BRAND.name || "Gayrimenkul web sitesi";
