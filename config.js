@@ -4,6 +4,7 @@
   Renk, marka, metin, fotoğraf, hizmet, yorum, sayaç, iletişim ve form ayarları buradadır.
 */
 window.SITE_CONFIG = {
+  demo: true,
   brand: {
     name: "EVARNİVA",
     descriptor: "GAYRİMENKUL DANIŞMANLIĞI",
@@ -99,21 +100,46 @@ window.SITE_CONFIG = {
     }
   ],
 
-  // Gerçek müşteri yorumu, yayın izni alınmış isim ve isteğe bağlı puanı ekleyin.
-  testimonials: [],
+  // DEMO: Aşağıdaki yorumlar gerçek müşteri değerlendirmesi değildir.
+  testimonials: [
+    {
+      quote: "İlk görüşmeden son adıma kadar süreç çok anlaşılır ilerledi. Ne zaman soru sorsak açık ve ilgili bir yanıt aldık.",
+      name: "Ayşe K. · Demo",
+      detail: "Konut danışmanlığı · Örnek yorum",
+      rating: 5
+    },
+    {
+      quote: "İhtiyaçlarımızı dinleyip seçenekleri birlikte değerlendirdik. Yeni yaşam alanımıza karar vermek çok daha kolay oldu.",
+      name: "Mehmet T. · Demo",
+      detail: "Kiralama danışmanlığı · Örnek yorum",
+      rating: 5
+    },
+    {
+      quote: "İletişim düzenliydi ve her aşamada bilgilendirildik. Baştan sona güven veren bir deneyim yaşadık.",
+      name: "Zeynep A. · Demo",
+      detail: "Gayrimenkul danışmanlığı · Örnek yorum",
+      rating: 5
+    }
+  ],
 
-  // Yalnızca doğrulanmış istatistik değerlerini ekleyin.
-  stats: [],
+  // DEMO: Bu değerler yalnızca tasarımı göstermek için kullanılan temsili rakamlardır.
+  stats: [
+    { value: 12, suffix: "+", label: "Yıllık deneyim", note: "Demo verisi" },
+    { value: 250, suffix: "+", label: "Mutlu müşteri", note: "Demo verisi" },
+    { value: 500, suffix: "+", label: "Tamamlanan işlem", note: "Demo verisi" },
+    { value: 15, suffix: "+", label: "Hizmet bölgesi", note: "Demo verisi" }
+  ],
 
   contact: {
+    // DEMO: Bu alanları müşteriye sunmadan önce gerçek firma bilgileriyle değiştirin.
     phone: "",
-    phoneDisplay: "",
+    phoneDisplay: "0 (212) XXX XX XX · Demo",
     whatsapp: "",
-    whatsappDisplay: "",
+    whatsappDisplay: "05XX XXX XX XX · Demo",
     email: "",
-    emailDisplay: "",
-    address: "",
-    hours: "",
+    emailDisplay: "merhaba@evarniva.example",
+    address: "Levent Mahallesi, Şişli / İstanbul · Örnek adres",
+    hours: "Hafta içi 09.00–18.00 · Örnek saatler",
     instagram: "",
     facebook: "",
     linkedin: "",
