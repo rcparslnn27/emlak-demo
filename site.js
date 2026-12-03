@@ -247,7 +247,7 @@
               '</article>'
             ].join("")).join(""),
           '</div></div>',
-          '<p class="demo-disclaimer">Yorumlar bu demo tasarımında örnek içeriktir; gerçek müşteri değerlendirmeleriyle değiştirilmelidir.</p>',
+          CONFIG.demo ? '<p class="demo-disclaimer">Yorumlar bu demo tasarımında örnek içeriktir; gerçek müşteri değerlendirmeleriyle değiştirilmelidir.</p>' : '',
         '</div>',
       '</section>'
     ].join("");
@@ -263,7 +263,7 @@
             '<article class="stat-item reveal" style="--stat-index:', index, '">',
               '<span class="stat-number"><b data-count="', Number(item.value) || 0, '">0</b><i>', escapeHtml(item.suffix || "+"), '</i></span>',
               '<strong>', escapeHtml(item.label || ""), '</strong>',
-              '<small>', escapeHtml(item.note || "Örnek demo verisi"), '</small>',
+              (CONFIG.demo ? '<small>' + escapeHtml(item.note || "Örnek demo verisi") + '</small>' : (item.note && item.note !== "Örnek demo verisi" ? '<small>' + escapeHtml(item.note) + '</small>' : '')),
             '</article>'
           ].join("")).join(""),
         '</div>',
@@ -313,7 +313,7 @@
                   services.map(service => '<option value="' + escapeHtml(service.title || "") + '">' + escapeHtml(service.title || "") + '</option>').join(""),
                 '</select></label>',
                 '<label class="field-label">Mesajınız<textarea name="message" rows="3" maxlength="1500" placeholder="Size nasıl yardımcı olabiliriz?"></textarea></label>',
-                '<label class="consent-field"><input type="checkbox" name="consent" value="onaylandi" required><span>İletişim talebime dönüş yapılması amacıyla bilgilerimin kullanılmasına ilişkin bilgilendirmeyi okudum.</span></label>',
+                '<label class="consent-field"><input type="checkbox" name="consent" value="onaylandi" required><span>İletişim talebime dönüş yapılması amacıyla bilgilerimin kullanılmasına ilişkin ' + (safeWebUrl(CONTACT.privacyUrl) ? '<a href="' + escapeHtml(safeWebUrl(CONTACT.privacyUrl)) + '" target="_blank" rel="noopener noreferrer">aydınlatma metnini</a>' : 'aydınlatma metnini') + ' okudum.</span></label>',
                 '<input type="text" name="botcheck" class="honeypot" tabindex="-1" autocomplete="off" aria-hidden="true">',
                 '<button class="button button-gold form-submit" type="submit"><span>Mesajı gönder</span><i aria-hidden="true">↗</i></button>',
                 '<p class="form-status" id="form-status" role="status" aria-live="polite">Demo formunu etkinleştirmek için config.js dosyasına Web3Forms Access Key ekleyin.</p>',
@@ -625,7 +625,6 @@
 
       const data = new FormData(form);
       const payload = Object.fromEntries(data.entries());
-      delete payload.consent;
       payload.access_key = key;
       payload.subject = (FORM.subjectPrefix || "Web sitesi iletişim talebi") + " — " + (BRAND.name || "Gayrimenkul");
       payload.from_name = BRAND.name || "Gayrimenkul web sitesi";
