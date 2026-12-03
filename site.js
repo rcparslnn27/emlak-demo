@@ -343,12 +343,33 @@
     const phone = telUrl(CONTACT.phone);
     const email = String(CONTACT.email || "").trim();
     const emailHref = email && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ? "mailto:" + email : "";
-    const socials = [
-      ["Instagram", CONTACT.instagram], ["Facebook", CONTACT.facebook], ["LinkedIn", CONTACT.linkedin]
-    ].map(([label, value]) => {
-      const url = safeWebUrl(value);
-      if (url) return '<a href="' + escapeHtml(url) + '" target="_blank" rel="noopener noreferrer">' + label + ' ↗</a>';
-      return CONFIG.demo ? '<span class="social-preview">' + label + ' · Demo</span>' : "";
+    const socialProfiles = [
+      {
+        label: "Instagram",
+        url: CONTACT.instagram,
+        icon: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.2" y="3.2" width="17.6" height="17.6" rx="5" /><circle cx="12" cy="12" r="4" /><circle class="social-icon-dot" cx="17.7" cy="6.6" r="1" /></svg>'
+      },
+      {
+        label: "Facebook",
+        url: CONTACT.facebook,
+        icon: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M13.5 21v-8h2.8l.4-3h-3.2V8.1c0-.9.3-1.5 1.6-1.5h1.7V3.9c-.3 0-1.3-.1-2.5-.1-2.6 0-4.3 1.5-4.3 4.3V10H7.2v3H10v8h3.5Z" /></svg>'
+      },
+      {
+        label: "LinkedIn",
+        url: CONTACT.linkedin,
+        icon: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5.1 8.7H2.2V21h2.9V8.7ZM3.7 3a1.7 1.7 0 1 0 0 3.4 1.7 1.7 0 0 0 0-3.4ZM21.8 13.9c0-3.7-2-5.4-4.7-5.4-2.2 0-3.2 1.2-3.7 2V8.7h-2.9V21h2.9v-6.1c0-1.6.3-3.2 2.4-3.2s2.1 1.9 2.1 3.3V21h2.9l1-7.1Z" /></svg>'
+      }
+    ];
+    const socialCards = socialProfiles.map(profile => {
+      const url = safeWebUrl(profile.url);
+      const content = '<span class="social-card-icon">' + profile.icon + '</span>' +
+        '<span class="social-card-copy"><strong>' + profile.label + '</strong><small>' +
+        (url ? 'Profili ziyaret et' : 'Demo profil bağlantısı') +
+        '</small></span>' +
+        (url ? '<span class="social-card-arrow" aria-hidden="true">↗</span>' :
+          (CONFIG.demo ? '<span class="social-card-badge">DEMO</span>' : ''));
+      if (url) return '<a class="social-card" href="' + escapeHtml(url) + '" target="_blank" rel="noopener noreferrer">' + content + '</a>';
+      return CONFIG.demo ? '<div class="social-card is-preview" aria-label="' + profile.label + ' demo bağlantısı">' + content + '</div>' : '';
     }).filter(Boolean).join("");
     const footer = CONFIG.footer || {};
     const footerContact = [
@@ -364,12 +385,12 @@
           '<div class="footer-brand-block">',
             logoMarkup(true),
             '<p>', escapeHtml(footer.note || BRAND.tagline || ""), '</p>',
-            '<div class="footer-socials">', socials, '</div>',
           '</div>',
           '<div class="footer-nav-column"><span>KEŞFEDİN</span><a href="#anasayfa">Ana sayfa</a><a href="#hakkimizda">Hakkımızda</a><a href="#hizmetler">Hizmetlerimiz</a>',
             (hasTestimonials ? '<a href="#yorumlar">Müşteri yorumları</a>' : ''),
             '<a href="#iletisim">İletişim</a></div>',
           footerContact ? '<div class="footer-contact-column"><span>BİZE ULAŞIN</span>' + footerContact + '</div>' : '',
+          socialCards ? '<section class="footer-social-panel" aria-label="Sosyal medya"><div class="footer-social-heading"><span>BAĞLANTIDA KALIN</span><h3>Sosyal medyada bizi takip edin.</h3><p>Yeni yaşam alanları ve güncel paylaşımlar için kanallarımıza göz atın.</p></div><div class="footer-social-grid">' + socialCards + '</div></section>' : '',
         '</div>',
         '<div class="footer-brand-statement" aria-hidden="true"><span>' + escapeHtml(BRAND.name || "EVARNİVA") + '</span><i></i></div>',
         '<div class="footer-bottom">',
