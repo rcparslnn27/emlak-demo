@@ -110,7 +110,6 @@
             '<a href="#anasayfa">Ana Sayfa</a>',
             '<a href="#hakkimizda">Hakkımızda</a>',
             '<a href="#hizmetler">Hizmetler</a>',
-            (hasTestimonials ? '<a href="#yorumlar">Yorumlar</a>' : ''),
             '<a class="nav-contact" href="#iletisim">İletişim <span>↗</span></a>',
           '</nav>',
         '</div>',
@@ -155,7 +154,7 @@
             '</div>',
           '</div>',
         '</div>',
-        '<a class="hero-scroll" href="#bilgi-seridi"><span>AŞAĞI KEŞFEDİN</span><i></i></a>',
+        '<a class="hero-scroll" href="#hakkimizda"><span>AŞAĞI KEŞFEDİN</span><i></i></a>',
         '<span class="hero-watermark" aria-hidden="true">' + escapeHtml(BRAND.logoLetter || "E") + '</span>',
       '</section>'
     ].join("");
@@ -178,19 +177,16 @@
     return [
       '<section class="about-section section-space" id="hakkimizda">',
         '<div class="container">',
-          '<div class="section-topline reveal"><span>01</span><i></i><b>', escapeHtml(BRAND.introEyebrow || "BİZİ TANIYIN"), '</b></div>',
+          '<div class="section-topline reveal"><span>01</span><i></i><b>', escapeHtml(BRAND.introEyebrow || "EVARNİVA HAKKINDA"), '</b></div>',
           '<div class="about-layout">',
             '<div class="about-visual reveal">',
               '<div class="about-image-main">', imageTag(BRAND.introImage, BRAND.introImageAlt || "Gayrimenkul yaşam alanı", "", false), '</div>',
-              '<div class="about-image-secondary">', imageTag(BRAND.introImageSecondary, BRAND.introImageSecondaryAlt || "Modern mimari detay", "", false), '</div>',
-              '<div class="about-image-index"><span>EV</span><b>01 / 04</b></div>',
               '<div class="about-seal"><span>', escapeHtml(BRAND.logoLetter || "E"), '</span><small>YENİ BİR<br>BAŞLANGIÇ</small></div>',
             '</div>',
             '<div class="about-copy reveal">',
-              '<p class="eyebrow">BİR EV, BİRLİKTE KURULAN BİR HAYAT</p>',
+              '<p class="eyebrow">GAYRİMENKULDE GÜVENİLİR YOL ARKADAŞINIZ</p>',
               '<h2>', headline(BRAND.introTitleLead || "Bir evden fazlası,", BRAND.introTitleAccent || "birlikte yazılan bir hayat."), '</h2>',
               '<p class="about-description">', escapeHtml(BRAND.introText || ""), '</p>',
-              '<div class="about-signature"><span class="signature-line"></span><p>', escapeHtml(BRAND.introSignature || BRAND.tagline || ""), '</p></div>',
               '<a class="text-arrow-link" href="#iletisim">Bizimle tanışın <span>↗</span></a>',
             '</div>',
           '</div>',
@@ -304,7 +300,7 @@
       '<section class="contact-section section-space" id="iletisim">',
         '<div class="contact-ambient contact-ambient-one" aria-hidden="true"></div><div class="contact-ambient contact-ambient-two" aria-hidden="true"></div>',
         '<div class="container">',
-          '<div class="section-topline section-topline-light reveal"><span>04</span><i></i><b>İLETİŞİM</b></div>',
+          '<div class="section-topline section-topline-light reveal"><span>03</span><i></i><b>İLETİŞİM</b></div>',
           '<div class="contact-heading reveal"><p class="eyebrow eyebrow-gold">YENİ BİR HİKÂYEYE BAŞLAYALIM</p><h2>Hayalinizdeki yuvayı <em>konuşalım.</em></h2></div>',
           '<div class="contact-layout">',
             '<div class="contact-info reveal">',
@@ -343,41 +339,13 @@
     const phone = telUrl(CONTACT.phone);
     const email = String(CONTACT.email || "").trim();
     const emailHref = email && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ? "mailto:" + email : "";
-    const socialProfiles = [
-      {
-        label: "Instagram",
-        url: CONTACT.instagram,
-        icon: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.2" y="3.2" width="17.6" height="17.6" rx="5" /><circle cx="12" cy="12" r="4" /><circle class="social-icon-dot" cx="17.7" cy="6.6" r="1" /></svg>'
-      },
-      {
-        label: "Facebook",
-        url: CONTACT.facebook,
-        icon: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M13.5 21v-8h2.8l.4-3h-3.2V8.1c0-.9.3-1.5 1.6-1.5h1.7V3.9c-.3 0-1.3-.1-2.5-.1-2.6 0-4.3 1.5-4.3 4.3V10H7.2v3H10v8h3.5Z" /></svg>'
-      },
-      {
-        label: "LinkedIn",
-        url: CONTACT.linkedin,
-        icon: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5.1 8.7H2.2V21h2.9V8.7ZM3.7 3a1.7 1.7 0 1 0 0 3.4 1.7 1.7 0 0 0 0-3.4ZM21.8 13.9c0-3.7-2-5.4-4.7-5.4-2.2 0-3.2 1.2-3.7 2V8.7h-2.9V21h2.9v-6.1c0-1.6.3-3.2 2.4-3.2s2.1 1.9 2.1 3.3V21h2.9l1-7.1Z" /></svg>'
-      }
-    ];
-    const socialCards = socialProfiles.map(profile => {
-      const url = safeWebUrl(profile.url);
-      const content = '<span class="social-card-icon">' + profile.icon + '</span>' +
-        '<span class="social-card-copy"><strong>' + profile.label + '</strong><small>' +
-        (url ? 'Profili ziyaret et' : 'Demo profil bağlantısı') +
-        '</small></span>' +
-        (url ? '<span class="social-card-arrow" aria-hidden="true">↗</span>' :
-          (CONFIG.demo ? '<span class="social-card-badge">DEMO</span>' : ''));
-      if (url) return '<a class="social-card" href="' + escapeHtml(url) + '" target="_blank" rel="noopener noreferrer">' + content + '</a>';
-      return CONFIG.demo ? '<div class="social-card is-preview" aria-label="' + profile.label + ' demo bağlantısı">' + content + '</div>' : '';
-    }).filter(Boolean).join("");
     const footer = CONFIG.footer || {};
     const footerContact = [
       CONTACT.address ? '<p>' + escapeHtml(CONTACT.address) + '</p>' : "",
       phone ? '<a href="' + escapeHtml(phone) + '">' + escapeHtml(CONTACT.phoneDisplay || CONTACT.phone) + '</a>' :
-        (CONTACT.phoneDisplay ? '<p>Telefon: ' + escapeHtml(CONTACT.phoneDisplay) + '</p>' : ""),
+        (CONTACT.phoneDisplay ? '<p>' + escapeHtml(CONTACT.phoneDisplay) + '</p>' : ""),
       emailHref ? '<a href="' + escapeHtml(emailHref) + '">' + escapeHtml(CONTACT.emailDisplay || email) + '</a>' :
-        (CONTACT.emailDisplay ? '<p>E-posta: ' + escapeHtml(CONTACT.emailDisplay) + '</p>' : "")
+        (CONTACT.emailDisplay ? '<p>' + escapeHtml(CONTACT.emailDisplay) + '</p>' : "")
     ].filter(Boolean).join("");
     return [
       '<footer class="site-footer"><div class="footer-top-glow" aria-hidden="true"></div><div class="container">',
@@ -386,13 +354,9 @@
             logoMarkup(true),
             '<p>', escapeHtml(footer.note || BRAND.tagline || ""), '</p>',
           '</div>',
-          '<div class="footer-nav-column"><span>KEŞFEDİN</span><a href="#anasayfa">Ana sayfa</a><a href="#hakkimizda">Hakkımızda</a><a href="#hizmetler">Hizmetlerimiz</a>',
-            (hasTestimonials ? '<a href="#yorumlar">Müşteri yorumları</a>' : ''),
-            '<a href="#iletisim">İletişim</a></div>',
+          '<div class="footer-nav-column"><span>KEŞFEDİN</span><a href="#anasayfa">Ana sayfa</a><a href="#hakkimizda">Hakkımızda</a><a href="#hizmetler">Hizmetlerimiz</a><a href="#iletisim">İletişim</a></div>',
           footerContact ? '<div class="footer-contact-column"><span>BİZE ULAŞIN</span>' + footerContact + '</div>' : '',
-          socialCards ? '<section class="footer-social-panel" aria-label="Sosyal medya"><div class="footer-social-heading"><span>BAĞLANTIDA KALIN</span><h3>Sosyal medyada bizi takip edin.</h3><p>Yeni yaşam alanları ve güncel paylaşımlar için kanallarımıza göz atın.</p></div><div class="footer-social-grid">' + socialCards + '</div></section>' : '',
         '</div>',
-        '<div class="footer-brand-statement" aria-hidden="true"><span>' + escapeHtml(BRAND.name || "EVARNİVA") + '</span><i></i></div>',
         '<div class="footer-bottom">',
           '<span>© ', new Date().getFullYear(), ' ', escapeHtml(footer.copyrightName || BRAND.name || "EVARNİVA"), '. Tüm hakları saklıdır.</span>',
           CONFIG.demo ? '<span class="demo-badge">DEMO ÖNİZLEMESİ · ÖRNEK İÇERİK</span>' : "",
@@ -732,11 +696,8 @@
       renderHeader(),
       '<main id="main-content">',
         renderHero(),
-        renderTrustStrip(),
         renderAbout(),
         renderServices(),
-        renderTestimonials(),
-        renderStats(),
         renderContact(),
       '</main>',
       renderFooter()

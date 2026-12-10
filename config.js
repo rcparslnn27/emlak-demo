@@ -26,20 +26,12 @@ window.SITE_CONFIG = {
         description: "Sadece bir ev değil; huzurla yaşayacağınız, kendinizden izler taşıyan bir mekân hayal edin.",
         image: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=2200&q=88",
         imageAlt: "Sıcak tonlarda ferah bir evin iç mekânı"
-      },
-      {
-        eyebrow: "GELECEĞE GÜVENLE",
-        titleLead: "Hayalinizdeki yaşama",
-        titleAccent: "bir adım daha.",
-        description: "Konut, arsa ve ticari gayrimenkul kararlarınızda ihtiyaçlarınızı dinleyen bir danışmanlık yaklaşımı.",
-        image: "https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=2200&q=88",
-        imageAlt: "Modern detaylara sahip aydınlık konut"
       }
     ],
     introEyebrow: "EVARNİVA'YI TANIYIN",
     introTitleLead: "Bir evden fazlası,",
     introTitleAccent: "birlikte yazılan bir hayat.",
-    introText: "Yeni bir eve taşınmak, bir aile kurmak ya da geleceğe yatırım yapmak… Her kararın arkasında bir hayal ve emek var. Biz, gayrimenkul yolculuğunuzun her adımında sizi dinleyen, ihtiyaçlarınızı anlayan ve doğru karara ulaşmanız için yanınızda olan bir danışmanlık anlayışını benimsiyoruz.",
+    introText: "EVARNİVA olarak konut, arsa ve ticari gayrimenkul alanlarında ihtiyaçlarınızı dinliyor; doğru kararı güvenle vermeniz için her adımda yanınızda oluyoruz.",
     introImage: "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1400&q=85",
     introImageAlt: "Özenle tasarlanmış geniş ve aydınlık salon",
     introImageSecondary: "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1000&q=85",
@@ -62,12 +54,6 @@ window.SITE_CONFIG = {
     text: "#18243A",
     muted: "#737B88"
   },
-
-  trustItems: [
-    { icon: "⌂", label: "YAŞAM ODAKLI", title: "Ailenize uygun çözümler" },
-    { icon: "◇", label: "AÇIK İLETİŞİM", title: "Şeffaf danışmanlık" },
-    { icon: "✧", label: "GÜVENLE İLERLEYİN", title: "Her adımda yanınızda" }
-  ],
 
   services: [
     {
@@ -98,36 +84,6 @@ window.SITE_CONFIG = {
       image: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1100&q=85",
       imageAlt: "Modern ticari bina"
     }
-  ],
-
-  // DEMO: Aşağıdaki yorumlar gerçek müşteri değerlendirmesi değildir.
-  testimonials: [
-    {
-      quote: "İlk görüşmeden son adıma kadar süreç çok anlaşılır ilerledi. Ne zaman soru sorsak açık ve ilgili bir yanıt aldık.",
-      name: "Ayşe K. · Demo",
-      detail: "Konut danışmanlığı · Örnek yorum",
-      rating: 5
-    },
-    {
-      quote: "İhtiyaçlarımızı dinleyip seçenekleri birlikte değerlendirdik. Yeni yaşam alanımıza karar vermek çok daha kolay oldu.",
-      name: "Mehmet T. · Demo",
-      detail: "Kiralama danışmanlığı · Örnek yorum",
-      rating: 5
-    },
-    {
-      quote: "İletişim düzenliydi ve her aşamada bilgilendirildik. Baştan sona güven veren bir deneyim yaşadık.",
-      name: "Zeynep A. · Demo",
-      detail: "Gayrimenkul danışmanlığı · Örnek yorum",
-      rating: 5
-    }
-  ],
-
-  // DEMO: Bu değerler yalnızca tasarımı göstermek için kullanılan temsili rakamlardır.
-  stats: [
-    { value: 12, suffix: "+", label: "Yıllık deneyim", note: "Demo verisi" },
-    { value: 250, suffix: "+", label: "Mutlu müşteri", note: "Demo verisi" },
-    { value: 500, suffix: "+", label: "Tamamlanan işlem", note: "Demo verisi" },
-    { value: 15, suffix: "+", label: "Hizmet bölgesi", note: "Demo verisi" }
   ],
 
   contact: {
