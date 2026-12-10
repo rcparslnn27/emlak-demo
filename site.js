@@ -217,7 +217,7 @@
     return [
       '<section class="testimonials-section section-space" id="yorumlar">',
         '<div class="container">',
-          '<div class="section-topline reveal"><span>03</span><i></i><b>MUTLU HİKÂYELER</b></div>',
+          '<div class="section-topline reveal"><i></i><b>MUTLU HİKÂYELER</b></div>',
           '<div class="testimonials-heading reveal"><div><p class="eyebrow">GÜVENLE BAŞLAYAN YENİLİKLER</p><h2>Güzel anılar <em>birlikte başlar.</em></h2></div>',
             '<div class="testimonial-controls"><button type="button" data-testimonial-prev aria-label="Önceki yorum">←</button><button type="button" data-testimonial-next aria-label="Sonraki yorum">→</button></div>',
           '</div>',
