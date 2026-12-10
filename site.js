@@ -171,7 +171,7 @@
         '<div class="container">',
           '<div class="about-layout">',
             '<div class="about-visual reveal">',
-              '<div class="about-image-main">', imageTag(BRAND.introImage, BRAND.introImageAlt || "Gayrimenkul yaşam alanı", "", false), '</div>',
+              '<div class="about-image-main image-motion reveal">', imageTag(BRAND.introImage, BRAND.introImageAlt || "Gayrimenkul yaşam alanı", "", false), '</div>',
               '<div class="about-seal"><span>', escapeHtml(BRAND.logoLetter || "E"), '</span><small>YENİ BİR<br>BAŞLANGIÇ</small></div>',
             '</div>',
             '<div class="about-copy reveal">',
@@ -197,7 +197,7 @@
           '<div class="service-grid">',
             services.map((service, index) => [
               '<article class="service-card reveal" style="--service-index:', index, '">',
-                '<div class="service-card-image">', imageTag(service.image, service.imageAlt || service.title, "", false),
+                '<div class="service-card-image image-motion reveal">', imageTag(service.image, service.imageAlt || service.title, "", false),
                   '<span class="service-image-shine"></span>',
                 '</div>',
                 '<div class="service-card-copy"><h3>', escapeHtml(service.title || ""), '</h3><p>', escapeHtml(service.description || ""), '</p>',
@@ -319,6 +319,25 @@
                 '<p class="form-status" id="form-status" role="status" aria-live="polite">Form üzerinden bize mesaj gönderebilirsiniz.</p>',
               '</form>',
             '</div>',
+          '</div>',
+        '</div>',
+      '</section>'
+    ].join("");
+  }
+
+  function renderMap() {
+    const mapQuery = "Kadıköy, İstanbul";
+    const mapSrc = "https://www.google.com/maps?q=" + encodeURIComponent(mapQuery) + "&output=embed";
+    return [
+      '<section class="location-section section-space" id="konum">',
+        '<div class="container">',
+          '<div class="location-heading reveal">',
+            '<p class="eyebrow">BİZİ NEREDE BULABİLİRSİNİZ?</p>',
+            '<h2>İstanbul <em>Kadıköy.</em></h2>',
+            '<p>Bu harita demo amaçlı örnek konumu gösterir. Gerçek ofis adresiyle daha sonra güncellenebilir.</p>',
+          '</div>',
+          '<div class="location-map-frame reveal">',
+            '<iframe title="Kadıköy, İstanbul Google Haritalar konumu" src="', mapSrc, '" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>',
           '</div>',
         '</div>',
       '</section>'
@@ -689,6 +708,7 @@
         renderAbout(),
         renderServices(),
         renderContact(),
+        renderMap(),
       '</main>',
       renderFooter()
     ].join("");
